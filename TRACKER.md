@@ -4,6 +4,7 @@ Only what is true now. The ranked list of later work is BACKLOG.md.
 Older finished work lives in git history.
 
 **Phase: 1 (prove speed, memory, learning, storage). Not passed yet.**
+**Proof command: not built** (BACKLOG row 1). **Baseline: none yet.**
 
 ## The four numbers (last measured: where and when)
 | Number | Must (BRIEF §6) | Now | Measured how |
@@ -23,4 +24,4 @@ Older finished work lives in git history.
 |---|---|
 | Phase 1 rule: prove the four numbers first, edge cases parked, 3-question review limit (BRIEF rule 18) | 2026-11-28 |
 | `/progress` status command; free memory/disk floors at session end; unclear-message rule | 2026-11-28 |
-| Split into TRACKER (now) and BACKLOG (later), 40-line cap enforced | 2026-11-28 |
+| `/prove` (referee for all four numbers) and `/build-loop` (improve any one of them) skills | 2026-11-28 |

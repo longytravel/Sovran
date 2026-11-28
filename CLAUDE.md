@@ -39,6 +39,8 @@ Start with `START.md`, then `BRIEF.md`.
 - When the owner says "Go" or "carry on", do the top row of "Doing now".
 
 ## Proof before claims
+- `/prove` is the only judge of speed, memory, learning and storage.
+  Improvement work runs through `/build-loop`.
 - A speed fix counts only when a timed run of the WHOLE round, against the
   frozen baseline, is faster, with the same picks. Bytes saved or one
   faster function do not count.
