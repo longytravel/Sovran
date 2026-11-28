@@ -41,6 +41,10 @@ Start with `START.md`, then `BRIEF.md`.
 ## Proof before claims
 - `/prove` is the only judge of speed, memory, learning and storage.
   Improvement work runs through `/build-loop`.
+- **Re-reading history is the old system's killer.** A normal round reads no
+  stored history; a restart reads only its snapshot and a bounded log tail.
+  `/prove` counts the bytes (by the operating system, deep vs shallow) and
+  fails any change that reads more as the life grows.
 - A speed fix counts only when a timed run of the WHOLE round, against the
   frozen baseline, is faster, with the same picks. Bytes saved or one
   faster function do not count.
