@@ -1,0 +1,30 @@
+18:53:27 === research start  budget $12
+18:53:27 research-scaling-evidence claude-sonnet-5-5 input tokens 7263
+18:53:27 research-trading-tools claude-sonnet-5-5 input tokens 7281
+18:53:27 research-bandits claude-sonnet-5-5 input tokens 7255
+18:53:27 research-quality-diversity claude-sonnet-5-5 input tokens 7241
+18:53:27 research-optimisers claude-sonnet-5-5 input tokens 7290
+18:55:21 research-bandits turn 1 stop end_turn in 214171 out 11705 searches 12 cost $0.67 total $0.67
+18:55:22 research-quality-diversity turn 1 stop end_turn in 712151 out 11111 searches 12 cost $1.66 total $2.32
+18:55:29 research-optimisers turn 1 stop end_turn in 284500 out 12911 searches 12 cost $0.82 total $3.14
+18:56:34 research-trading-tools turn 1 stop end_turn in 278369 out 9744 searches 12 cost $0.77 total $3.91
+18:57:24 research-scaling-evidence turn 1 stop end_turn in 528926 out 13716 searches 12 cost $1.32 total $5.23
+18:57:24 synthesis claude-opus-5-5 input tokens 25319
+18:58:48 synthesis turn 1 stop end_turn in 25319 out 8981 searches 0 cost $0.28 total $5.51
+18:58:48 === research done, spend $5.51
+18:59:06 === verify start, budget $15
+18:59:06 cited urls: 92
+19:05:01 sources read: 84 of 92
+19:05:01 check-trading-tools claude-sonnet-5-5 input tokens 78684
+19:05:01 check-quality-diversity claude-sonnet-5-5 input tokens 60905
+19:05:02 check-optimisers claude-sonnet-5-5 input tokens 124845
+19:05:02 check-bandits claude-sonnet-5-5 input tokens 59028
+19:05:02 check-scaling-evidence claude-sonnet-5-5 input tokens 68453
+19:06:09 check-quality-diversity turn 1 stop end_turn in 60905 out 10441 searches 0 cost $0.23 total $0.23
+19:06:09 check-bandits turn 1 stop end_turn in 59028 out 10353 searches 0 cost $0.22 total $0.45
+19:06:15 check-optimisers turn 1 stop end_turn in 124845 out 10896 searches 0 cost $0.36 total $0.81
+19:06:15 check-trading-tools turn 1 stop end_turn in 78684 out 11110 searches 0 cost $0.27 total $1.07
+19:06:43 check-scaling-evidence turn 1 stop end_turn in 68453 out 15237 searches 0 cost $0.29 total $1.36
+19:06:43 synthesis-checked claude-opus-5-5 input tokens 52635
+19:09:00 synthesis-checked turn 1 stop end_turn in 52635 out 14706 searches 0 cost $0.50 total $1.87
+19:09:00 === verify done, spend $1.87

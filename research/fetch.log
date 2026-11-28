@@ -1,0 +1,213 @@
+0 200 html 5034 https://arxiv.org/abs/2002.10121
+1 200 html 4483 https://crates.io/crates/trashpanda
+2 200 html 4435 https://arxiv.org/pdf/2006.06372
+3 200 html 4621 https://arxiv.org/pdf/2305.10718
+4 403 None 0 https://www.researchgate.net/publication/341687161_Sliding-Window_Thompson_Sampling_for_No
+5 200 pdf 2870869 https://proceedings.mlr.press/v162/hong22a/hong22a.pdf
+6 200 pdf 319512 https://proceedings.mlr.press/v28/karnin13.pdf
+7 200 html 5596 https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.HyperbandPruner
+8 200 pdf 1579220 https://www.jmlr.org/papers/volume18/16-558/16-558.pdf
+9 403 None 0 https://www.researchgate.net/publication/326109067_Hyperband_A_novel_bandit-based_approach
+10 200 html 4347 https://arxiv.org/pdf/1807.01774
+11 None None 0 https://cyberleninka.org/article/n/685727
+12 200 html 87778 https://cloud.r-project.org/web/packages/irace/refman/irace.html
+13 200 html 4959 https://arxiv.org/pdf/2007.05352
+14 200 html 5705 https://github.com/ruvnet/RuVector/pull/793
+15 200 pdf 518611 http://www.cmap.polytechnique.fr/~nikolaus.hansen/proceedings/2014/GECCO/proceedings/p397.
+16 200 html 13177 https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.CmaEs
+17 200 html 27094 https://github.com/optuna/optuna/blob/master/optuna/samplers/_cmaes.py
+18 200 html 10523 https://docs.rs/fcmaes-core/latest/fcmaes_core/
+19 200 html 10530 https://crates.io/crates/cmaes-lbfgsb
+20 200 html 9024 https://github.com/jolars/basin
+21 200 html 5159 https://docs.rs/optimizer/latest/optimizer/
+22 403 None 0 https://www.researchgate.net/publication/29625892_A_Simple_Modification_in_CMA-ES_Achievin
+23 200 html 4156 https://arxiv.org/pdf/1404.5520
+24 200 html 13084 https://github.com/facebookresearch/nevergrad/blob/main/docs/optimization.rst
+25 200 html 12990 https://facebookresearch.github.io/nevergrad/machinelearning.html
+26 200 html 5082 https://arxiv.org/pdf/2012.03826
+27 200 html 25417 https://docs.rs/math-optimisation/latest/math_audio_optimisation/
+28 200 html 18533 https://www.alphaxiv.org/abs/2109.09831
+29 200 pdf 439390 https://www.cl.cam.ac.uk/~ey204/teaching/ACS/R244_2023_2024/papers/LINDAUER_JMLR_2022.pdf
+30 200 html 4139 https://arxiv.org/pdf/2012.03826v1
+31 200 pdf 3350169 https://proceedings.neurips.cc/paper/2019/file/6c990b7aca7bc7058f5e98ea909e924b-Paper.pdf
+32 200 pdf 10523751 https://indico.bnl.gov/event/16586/contributions/68649/attachments/43703/73634/2021010%20-
+33 200 html 84232 https://github.com/meta-pytorch/botorch/blob/main/CHANGELOG.md
+34 200 html 7473 https://github.com/meta-pytorch/botorch/discussions/1835
+35 200 html 4906 https://arxiv.org/pdf/1810.05934
+36 200 html 4511 https://arxiv.org/pdf/2003.05689
+37 200 pdf 434992 http://learningsys.org/nips18/assets/papers/41CameraReadySubmissionparallel.pdf
+38 200 html 5152 https://arxiv.org/pdf/1504.04909
+39 200 html 5054 https://arxiv.org/pdf/2006.14253
+40 200 html 3144 https://crates.io/crates/elites
+41 200 html 8492 https://crates.io/crates/symbios-genetics
+42 200 html 4838 https://arxiv.org/pdf/1610.05729
+43 200 html 16456 https://www.alphaxiv.org/abs/1610.05729
+44 200 html 3649 https://github.com/resibots/pymap_elites
+45 200 html 5094 https://arxiv.org/pdf/1912.02400
+46 200 pdf 1788320 https://dl.acm.org/doi/pdf/10.1145/3583131.3590389
+47 200 pdf 745672 https://www.cs.swarthmore.edu/~meeden/DevelopmentalRobotics/lehman_ecj11.pdf
+48 404 None 0 https://www.egr.msu.edu/coinlab/blankjul/pymoo-rc/customization/mixed_variable_problem.htm
+49 200 html 7170 https://github.com/anyoptimization/pymoo/discussions/254
+50 200 html 5211 https://strategyquant.com/doc/strategyquant/different-build-modes/
+51 404 None 0 https://strategyquant.com/doc/how-to-create-strategies-in-sqx/
+52 200 html 16455 https://strategyquant.com/blog/strategy-building-process-forex/
+53 200 html 10854 https://strategyquant.com/forum/topic/genetic-vs-random-generation/
+54 200 html 4013 https://arxiv.org/pdf/2504.05418
+55 200 html 3703 https://docs.pyribs.org/en/stable/supported-algorithms.html
+56 200 html 8396 https://optuna.readthedocs.io/en/stable/reference/samplers/index.html
+57 200 html 6529 https://github.com/optuna/optuna/issues/6777
+58 200 html 3978 https://medium.com/@vojtechmolek/speeding-up-optuna-sampling-and-objective-computation-1fb
+59 200 html 11261 https://medium.com/optuna/announcing-optuna-4-4-ece661493126
+60 200 html 27256 https://github.com/nabenabe0928/my-skills/issues/1
+61 200 html 10830 https://medium.com/optuna/announcing-optuna-4-6-a9e82183ab07
+62 200 html 12021 https://medium.com/optuna/significant-speed-up-of-multi-objective-tpesampler-in-optuna-v4-
+63 200 html 4562 https://github.com/optuna/optuna/issues/798
+64 200 html 9660 https://medium.com/optuna/optunas-rdb-storage-is-now-significantly-faster-0292897c9d15
+65 200 html 15553 https://medium.com/optuna/distributed-optimization-via-nfs-using-optunas-new-operation-bas
+66 200 html 21817 https://github.com/optuna/optuna/discussions/5747
+67 200 html 4464 https://arxiv.org/pdf/1907.10902
+68 200 html 5682 https://github.com/moderately-ai/parzen
+69 200 html 1952 https://lib.rs/crates/tpe
+70 200 html 4891 https://crates.io/crates/cmaes/0.2.1
+71 200 html 4866 https://crates.io/crates/cmaes
+72 200 html 1009 https://docs.rs/haru_cmaes/latest/haru_cmaes/
+73 200 html 1918 https://crates.io/crates/egobox-ego
+74 200 html 4695 https://docs.rs/hyperopt-rs/latest/hyperopt_rs/
+75 200 html 9249 https://www.metatrader5.com/en/terminal/help/algotrading/optimization_types
+76 200 html 82972 https://www.mql5.com/en/articles/2225
+77 200 html 21623 https://www.amibroker.com/guide/h_optimization.html
+78 200 html 16595 http://www.amibroker.com/devlog/wp-content/uploads/2008/06/readme5130.html
+79 200 html 11411 https://openalgo.in/amibroker/optimization
+80 200 html 7127 https://www.buildalpha.com/trading-strategy-generator-software/
+81 200 html 21130 https://www.buildalpha.com/ninjatrader-strategy-generator/
+82 200 html 9551 https://www.freqtrade.io/en/stable/advanced-hyperopt/
+83 200 html 4630 https://arxiv.org/pdf/2206.09223
+84 200 html 3709 https://github.com/optuna/rustuna/issues/289
+85 200 html 12747 https://www.quantconnect.com/docs/v2/lean-cli/optimization/deployment
+86 200 html 7720 https://static.ninjatrader.com/support/helpGuides/nt8/optimize_a_strategy.htm
+87 200 html 4936 https://static.ninjatrader.com/support/helpGuides/nt7/genetic_algorithm.htm
+88 200 None 0 https://help.tradestation.com/09_01/tradestationhelp/optimize/genetic_optimization.htm
+89 404 None 0 https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio
+90 200 html 13719 https://metricgate.com/docs/deflated-johnson-sharpe-ratio/
+91 200 html 67714 https://www.mql5.com/en/articles/24095
+
+[2026-11-28 18:59:08] INFO: Fetched (200) <GET https://arxiv.org/abs/2002.10121> (referer: https://www.google.com/)
+[2026-11-28 18:59:09] INFO: Fetched (200) <GET https://crates.io/crates/trashpanda> (referer: https://www.google.com/)
+[2026-11-28 18:59:12] INFO: Fetched (200) <GET https://crates.io/crates/trashpanda> (referer: https://www.google.com/)
+[2026-11-28 18:59:14] INFO: Fetched (200) <GET https://arxiv.org/abs/2006.06372> (referer: https://www.google.com/)
+[2026-11-28 18:59:15] INFO: Fetched (200) <GET https://arxiv.org/abs/2305.10718> (referer: https://www.google.com/)
+[2026-11-28 18:59:16] INFO: Fetched (403) <GET https://www.researchgate.net/publication/341687161_Sliding-Window_Thompson_Sampling_for_Non-Stationary_Settings> (referer: https://www.google.com/)
+[2026-11-28 18:59:19] INFO: Fetched (403) <GET https://www.researchgate.net/publication/341687161_Sliding-Window_Thompson_Sampling_for_Non-Stationary_Settings> (referer: https://www.google.com/)
+[2026-11-28 18:59:21] INFO: Fetched (200) <GET https://proceedings.mlr.press/v162/hong22a/hong22a.pdf> (referer: https://www.google.com/)
+[2026-11-28 18:59:22] INFO: Fetched (200) <GET https://proceedings.mlr.press/v28/karnin13.pdf> (referer: https://www.google.com/)
+[2026-11-28 18:59:24] INFO: Fetched (200) <GET https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.HyperbandPruner.html> (referer: https://www.google.com/)
+[2026-11-28 18:59:25] INFO: Fetched (200) <GET https://www.jmlr.org/papers/volume18/16-558/16-558.pdf> (referer: https://www.google.com/)
+[2026-11-28 18:59:26] INFO: Fetched (403) <GET https://www.researchgate.net/publication/326109067_Hyperband_A_novel_bandit-based_approach_to_hyperparameter_optimization> (referer: https://www.google.com/)
+[2026-11-28 18:59:29] INFO: Fetched (403) <GET https://www.researchgate.net/publication/326109067_Hyperband_A_novel_bandit-based_approach_to_hyperparameter_optimization> (referer: https://www.google.com/)
+[2026-11-28 18:59:31] INFO: Fetched (200) <GET https://arxiv.org/abs/1807.01774> (referer: https://www.google.com/)
+[2026-11-28 18:59:53] WARNING: Proxy 'None' failed (attempt 1) | Retrying in 1 seconds...
+[2026-11-28 19:00:15] WARNING: Proxy 'None' failed (attempt 2) | Retrying in 1 seconds...
+[2026-11-28 19:00:37] ERROR: Failed after 3 attempts: Failed to perform, curl: (28) Failed to connect to cyberleninka.org:443 after 21028 ms: Could not connect to server. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+[2026-11-28 19:00:59] WARNING: Attempt 1 failed: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://cyberleninka.org/article/n/685727
+Call log:
+  - navigating to "https://cyberleninka.org/article/n/685727", waiting until "load"
+. Retrying in 1s...
+[2026-11-28 19:01:06] WARNING: Attempt 2 failed: Page.goto: net::ERR_NETWORK_CHANGED at https://cyberleninka.org/article/n/685727
+Call log:
+  - navigating to "https://cyberleninka.org/article/n/685727", waiting until "load"
+. Retrying in 1s...
+[2026-11-28 19:01:30] ERROR: Failed after 3 attempts: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://cyberleninka.org/article/n/685727
+Call log:
+  - navigating to "https://cyberleninka.org/article/n/685727", waiting until "load"
+
+[2026-11-28 19:01:32] INFO: Fetched (200) <GET https://cloud.r-project.org/web/packages/irace/refman/irace.html> (referer: https://www.google.com/)
+[2026-11-28 19:01:33] INFO: Fetched (200) <GET https://arxiv.org/abs/2007.05352> (referer: https://www.google.com/)
+[2026-11-28 19:01:34] INFO: Fetched (200) <GET https://github.com/ruvnet/RuVector/pull/793> (referer: https://www.google.com/)
+[2026-11-28 19:01:36] INFO: Fetched (200) <GET http://www.cmap.polytechnique.fr/~nikolaus.hansen/proceedings/2014/GECCO/proceedings/p397.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:01:37] INFO: Fetched (200) <GET https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.CmaEsSampler.html> (referer: https://www.google.com/)
+[2026-11-28 19:01:39] INFO: Fetched (200) <GET https://github.com/optuna/optuna/blob/master/optuna/samplers/_cmaes.py> (referer: https://www.google.com/)
+[2026-11-28 19:01:40] INFO: Fetched (200) <GET https://docs.rs/fcmaes-core/latest/fcmaes_core/> (referer: https://www.google.com/)
+[2026-11-28 19:01:41] INFO: Fetched (200) <GET https://crates.io/crates/cmaes-lbfgsb> (referer: https://www.google.com/)
+[2026-11-28 19:01:43] INFO: Fetched (200) <GET https://crates.io/crates/cmaes-lbfgsb> (referer: https://www.google.com/)
+[2026-11-28 19:01:45] INFO: Fetched (200) <GET https://github.com/jolars/basin> (referer: https://www.google.com/)
+[2026-11-28 19:01:46] INFO: Fetched (200) <GET https://docs.rs/optimizer/latest/optimizer/> (referer: https://www.google.com/)
+[2026-11-28 19:01:48] INFO: Fetched (403) <GET https://www.researchgate.net/publication/29625892_A_Simple_Modification_in_CMA-ES_Achieving_Linear_Time_and_Space_Complexity> (referer: https://www.google.com/)
+[2026-11-28 19:01:50] INFO: Fetched (403) <GET https://www.researchgate.net/publication/29625892_A_Simple_Modification_in_CMA-ES_Achieving_Linear_Time_and_Space_Complexity> (referer: https://www.google.com/)
+[2026-11-28 19:01:51] INFO: Fetched (200) <GET https://arxiv.org/abs/1404.5520> (referer: https://www.google.com/)
+[2026-11-28 19:01:53] INFO: Fetched (200) <GET https://github.com/facebookresearch/nevergrad/blob/main/docs/optimization.rst> (referer: https://www.google.com/)
+[2026-11-28 19:01:54] INFO: Fetched (200) <GET https://facebookresearch.github.io/nevergrad/machinelearning.html> (referer: https://www.google.com/)
+[2026-11-28 19:01:55] INFO: Fetched (200) <GET https://arxiv.org/abs/2012.03826> (referer: https://www.google.com/)
+[2026-11-28 19:01:56] INFO: Fetched (200) <GET https://docs.rs/math-optimisation/latest/math_audio_optimisation/> (referer: https://www.google.com/)
+[2026-11-28 19:01:58] INFO: Fetched (200) <GET https://www.alphaxiv.org/abs/2109.09831> (referer: https://www.google.com/)
+[2026-11-28 19:01:59] INFO: Fetched (200) <GET https://www.cl.cam.ac.uk/~ey204/teaching/ACS/R244_2023_2024/papers/LINDAUER_JMLR_2022.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:02:00] INFO: Fetched (200) <GET https://arxiv.org/abs/2012.03826v1> (referer: https://www.google.com/)
+[2026-11-28 19:02:03] INFO: Fetched (200) <GET https://proceedings.neurips.cc/paper/2019/file/6c990b7aca7bc7058f5e98ea909e924b-Paper.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:02:06] INFO: Fetched (200) <GET https://indico.bnl.gov/event/16586/contributions/68649/attachments/43703/73634/2021010%20-%20AI4EIC%20workshop%20Ax%20BoTorch%20MOO%20tutorial.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:02:08] INFO: Fetched (200) <GET https://github.com/meta-pytorch/botorch/blob/main/CHANGELOG.md> (referer: https://www.google.com/)
+[2026-11-28 19:02:09] INFO: Fetched (200) <GET https://github.com/meta-pytorch/botorch/discussions/1835> (referer: https://www.google.com/)
+[2026-11-28 19:02:10] INFO: Fetched (200) <GET https://arxiv.org/abs/1810.05934> (referer: https://www.google.com/)
+[2026-11-28 19:02:11] INFO: Fetched (200) <GET https://arxiv.org/abs/2003.05689> (referer: https://www.google.com/)
+[2026-11-28 19:02:14] INFO: Fetched (200) <GET http://learningsys.org/nips18/assets/papers/41CameraReadySubmissionparallel.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:02:15] INFO: Fetched (200) <GET https://arxiv.org/abs/1504.04909> (referer: https://www.google.com/)
+[2026-11-28 19:02:16] INFO: Fetched (200) <GET https://arxiv.org/abs/2006.14253> (referer: https://www.google.com/)
+[2026-11-28 19:02:18] INFO: Fetched (200) <GET https://crates.io/crates/elites> (referer: https://www.google.com/)
+[2026-11-28 19:02:20] INFO: Fetched (200) <GET https://crates.io/crates/elites> (referer: https://www.google.com/)
+[2026-11-28 19:02:22] INFO: Fetched (200) <GET https://crates.io/crates/symbios-genetics> (referer: https://www.google.com/)
+[2026-11-28 19:02:24] INFO: Fetched (200) <GET https://crates.io/crates/symbios-genetics> (referer: https://www.google.com/)
+[2026-11-28 19:02:25] INFO: Fetched (200) <GET https://arxiv.org/abs/1610.05729> (referer: https://www.google.com/)
+[2026-11-28 19:02:27] INFO: Fetched (200) <GET https://www.alphaxiv.org/abs/1610.05729> (referer: https://www.google.com/)
+[2026-11-28 19:02:28] INFO: Fetched (200) <GET https://github.com/resibots/pymap_elites> (referer: https://www.google.com/)
+[2026-11-28 19:02:29] INFO: Fetched (200) <GET https://arxiv.org/abs/1912.02400> (referer: https://www.google.com/)
+[2026-11-28 19:02:34] INFO: Fetched (200) <GET https://dl.acm.org/doi/pdf/10.1145/3583131.3590389> (referer: https://www.google.com/)
+[2026-11-28 19:02:36] INFO: Fetched (200) <GET https://www.cs.swarthmore.edu/~meeden/DevelopmentalRobotics/lehman_ecj11.pdf> (referer: https://www.google.com/)
+[2026-11-28 19:02:38] INFO: Fetched (404) <GET https://www.egr.msu.edu/coinlab/blankjul/pymoo-rc/customization/mixed_variable_problem.html> (referer: https://www.google.com/)
+[2026-11-28 19:02:39] INFO: Fetched (404) <GET https://www.egr.msu.edu/coinlab/blankjul/pymoo-rc/customization/mixed_variable_problem.html> (referer: https://www.google.com/)
+[2026-11-28 19:02:41] INFO: Fetched (200) <GET https://github.com/the-dual-space/pymoo/discussions/254> (referer: https://www.google.com/)
+[2026-11-28 19:02:44] INFO: Fetched (200) <GET https://strategyquant.com/doc/strategyquant/different-build-modes/> (referer: https://www.google.com/)
+[2026-11-28 19:02:45] INFO: Fetched (404) <GET https://strategyquant.com/doc/how-to-create-strategies-in-sqx/> (referer: https://www.google.com/)
+[2026-11-28 19:03:32] INFO: Fetched (404) <GET https://strategyquant.com/doc/how-to-create-strategies-in-sqx/> (referer: https://www.google.com/)
+[2026-11-28 19:03:34] INFO: Fetched (200) <GET https://strategyquant.com/blog/strategy-building-process-forex/> (referer: https://www.google.com/)
+[2026-11-28 19:03:36] INFO: Fetched (200) <GET https://strategyquant.com/forum/topic/genetic-vs-random-generation/> (referer: https://www.google.com/)
+[2026-11-28 19:03:37] INFO: Fetched (200) <GET https://arxiv.org/abs/2504.05418> (referer: https://www.google.com/)
+[2026-11-28 19:03:39] INFO: Fetched (200) <GET https://docs.pyribs.org/en/stable/supported-algorithms.html> (referer: https://www.google.com/)
+[2026-11-28 19:03:40] INFO: Fetched (200) <GET https://optuna.readthedocs.io/en/stable/reference/samplers/index.html> (referer: https://www.google.com/)
+[2026-11-28 19:03:42] INFO: Fetched (200) <GET https://github.com/optuna/optuna/issues/6777> (referer: https://www.google.com/)
+[2026-11-28 19:03:47] INFO: Fetched (200) <GET https://medium.com/@vojtechmolek/speeding-up-optuna-sampling-and-objective-computation-1fbb179b5edd> (referer: https://www.google.com/)
+[2026-11-28 19:03:49] INFO: Fetched (200) <GET https://medium.com/optuna/announcing-optuna-4-4-ece661493126> (referer: https://www.google.com/)
+[2026-11-28 19:03:51] INFO: Fetched (200) <GET https://github.com/nabenabe0928/my-skills/issues/1> (referer: https://www.google.com/)
+[2026-11-28 19:03:53] INFO: Fetched (200) <GET https://medium.com/optuna/announcing-optuna-4-6-a9e82183ab07> (referer: https://www.google.com/)
+[2026-11-28 19:03:55] INFO: Fetched (200) <GET https://medium.com/optuna/significant-speed-up-of-multi-objective-tpesampler-in-optuna-v4-0-0-2bacdcd1d99b> (referer: https://www.google.com/)
+[2026-11-28 19:03:58] INFO: Fetched (200) <GET https://github.com/optuna/optuna/issues/798> (referer: https://www.google.com/)
+[2026-11-28 19:03:59] INFO: Fetched (200) <GET https://medium.com/optuna/optunas-rdb-storage-is-now-significantly-faster-0292897c9d15> (referer: https://www.google.com/)
+[2026-11-28 19:04:02] INFO: Fetched (200) <GET https://medium.com/optuna/distributed-optimization-via-nfs-using-optunas-new-operation-based-logging-storage-9815f9c3f932> (referer: https://www.google.com/)
+[2026-11-28 19:04:04] INFO: Fetched (200) <GET https://github.com/optuna/optuna/discussions/5747> (referer: https://www.google.com/)
+[2026-11-28 19:04:05] INFO: Fetched (200) <GET https://arxiv.org/abs/1907.10902> (referer: https://www.google.com/)
+[2026-11-28 19:04:07] INFO: Fetched (200) <GET https://github.com/moderately-ai/parzen> (referer: https://www.google.com/)
+[2026-11-28 19:04:08] INFO: Fetched (200) <GET https://lib.rs/crates/tpe> (referer: https://www.google.com/)
+[2026-11-28 19:04:09] INFO: Fetched (200) <GET https://crates.io/crates/cmaes/0.2.1> (referer: https://www.google.com/)
+[2026-11-28 19:04:12] INFO: Fetched (200) <GET https://crates.io/crates/cmaes/0.2.1> (referer: https://www.google.com/)
+[2026-11-28 19:04:13] INFO: Fetched (200) <GET https://crates.io/crates/cmaes> (referer: https://www.google.com/)
+[2026-11-28 19:04:15] INFO: Fetched (200) <GET https://crates.io/crates/cmaes> (referer: https://www.google.com/)
+[2026-11-28 19:04:17] INFO: Fetched (200) <GET https://docs.rs/haru_cmaes/latest/haru_cmaes/> (referer: https://www.google.com/)
+[2026-11-28 19:04:18] INFO: Fetched (200) <GET https://crates.io/crates/egobox-ego> (referer: https://www.google.com/)
+[2026-11-28 19:04:21] INFO: Fetched (200) <GET https://crates.io/crates/egobox-ego> (referer: https://www.google.com/)
+[2026-11-28 19:04:22] INFO: Fetched (200) <GET https://docs.rs/hyperopt-rs/latest/hyperopt_rs/> (referer: https://www.google.com/)
+[2026-11-28 19:04:24] INFO: Fetched (200) <GET https://www.metatrader5.com/en/terminal/help/algotrading/optimization_types> (referer: https://www.google.com/)
+[2026-11-28 19:04:25] INFO: Fetched (200) <GET https://www.mql5.com/en/articles/2225> (referer: https://www.google.com/)
+[2026-11-28 19:04:27] INFO: Fetched (200) <GET https://www.amibroker.com/guide/h_optimization.html> (referer: https://www.google.com/)
+[2026-11-28 19:04:28] INFO: Fetched (200) <GET http://www.amibroker.com/devlog/wp-content/uploads/2008/06/readme5130.html> (referer: https://www.google.com/)
+[2026-11-28 19:04:31] INFO: Fetched (200) <GET https://openalgo.in/amibroker/optimization> (referer: https://www.google.com/)
+[2026-11-28 19:04:35] INFO: Fetched (200) <GET https://www.buildalpha.com/trading-strategy-generator-software/> (referer: https://www.google.com/)
+[2026-11-28 19:04:39] INFO: Fetched (200) <GET https://www.buildalpha.com/ninjatrader-strategy-generator/> (referer: https://www.google.com/)
+[2026-11-28 19:04:41] INFO: Fetched (200) <GET https://www.freqtrade.io/en/stable/advanced-hyperopt/> (referer: https://www.google.com/)
+[2026-11-28 19:04:42] INFO: Fetched (200) <GET https://arxiv.org/abs/2206.09223> (referer: https://www.google.com/)
+[2026-11-28 19:04:43] INFO: Fetched (200) <GET https://github.com/optuna/rustuna/issues/289> (referer: https://www.google.com/)
+[2026-11-28 19:04:45] INFO: Fetched (200) <GET https://www.quantconnect.com/docs/v2/lean-cli/optimization/deployment> (referer: https://www.google.com/)
+[2026-11-28 19:04:46] INFO: Fetched (200) <GET https://static.ninjatrader.com/support/helpGuides/nt8/optimize_a_strategy.htm> (referer: https://www.google.com/)
+[2026-11-28 19:04:47] INFO: Fetched (200) <GET https://static.ninjatrader.com/support/helpGuides/nt7/genetic_algorithm.htm> (referer: https://www.google.com/)
+[2026-11-28 19:04:49] INFO: Fetched (200) <GET https://help.tradestation.com/09_01/tradestationhelp/optimize/genetic_optimization.htm> (referer: https://www.google.com/)
+[2026-11-28 19:04:51] INFO: Fetched (200) <GET https://help.tradestation.com/09_01/tradestationhelp/optimize/genetic_optimization.htm> (referer: https://www.google.com/)
+[2026-11-28 19:04:53] INFO: Fetched (404) <GET https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio> (referer: https://www.google.com/)
+[2026-11-28 19:04:54] INFO: Fetched (404) <GET https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio> (referer: https://www.google.com/)
+[2026-11-28 19:04:56] INFO: Fetched (200) <GET https://metricgate.com/docs/deflated-johnson-sharpe-ratio/> (referer: https://www.google.com/)
+[2026-11-28 19:04:57] INFO: Fetched (200) <GET https://www.mql5.com/en/articles/24095> (referer: https://www.google.com/)

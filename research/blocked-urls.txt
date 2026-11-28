@@ -1,0 +1,8 @@
+403 https://www.researchgate.net/publication/341687161_Sliding-Window_Thompson_Sampling_for_Non-Stationary_Settings
+403 https://www.researchgate.net/publication/326109067_Hyperband_A_novel_bandit-based_approach_to_hyperparameter_optimization
+err https://cyberleninka.org/article/n/685727
+403 https://www.researchgate.net/publication/29625892_A_Simple_Modification_in_CMA-ES_Achieving_Linear_Time_and_Space_Complexity
+404 https://www.egr.msu.edu/coinlab/blankjul/pymoo-rc/customization/mixed_variable_problem.html
+404 https://strategyquant.com/doc/how-to-create-strategies-in-sqx/
+200 https://help.tradestation.com/09_01/tradestationhelp/optimize/genetic_optimization.htm
+404 https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio
