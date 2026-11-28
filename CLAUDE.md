@@ -2,6 +2,12 @@
 
 Start with `START.md`, then `BRIEF.md`.
 
+## Fresh start
+- Work only inside this folder. Do not search, list or read other folders on
+  this machine, other repositories, or any old system's code or notes.
+- Anything needed from the old system arrives here as data only (for example
+  the reference pack in BACKLOG row 1b). The lessons are already in BRIEF.md.
+
 ## Focus
 - The goal is the mission in BRIEF.md: speed, learning, memory, storage,
   and one system shared by the backtester, search and robot.
