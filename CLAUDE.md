@@ -37,6 +37,10 @@ Start with `START.md`, then `BRIEF.md`.
   it. Never clean up what a live run or the robot needs.
 - Stop helper agents and background jobs as soon as they finish. Check
   free memory and disk before starting more.
+- **Clean up after every round of work** (each job, build or merge): stop
+  every helper agent and background job it started, and delete its scratch
+  files, worktrees and build folders. Keep only what is committed or listed
+  in TRACKER.md as needed. Check nothing running uses a file before deleting.
 - Never restart a live run on new code without a short smoke test first.
 - Heavy helper jobs run at low priority, one at a time, so they never slow
   the robot.

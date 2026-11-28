@@ -23,5 +23,8 @@ The only list of work. Update before ending any session.
 | A scheduled health check that writes one alert line when a run stalls | Runs sat stopped for hours unnoticed before |
 
 ## Done
+| Job | When |
+|---|---|
+| Rule hooks: session-start tracker check, per-message reminder, end-of-round clean-up and tracker check (`.claude/hooks/`) | 2026-11-28 |
 
 ## Parked (one line each)
