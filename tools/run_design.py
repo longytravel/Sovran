@@ -237,7 +237,17 @@ def merge(tag, reviews):
     wr(ROOT / 'DESIGN.md', design)
 
 
+def keep_awake():
+    """Stop Windows idle-sleeping while this process runs (released when it exits)."""
+    try:
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # CONTINUOUS | SYSTEM_REQUIRED
+    except Exception as e:
+        log('keep-awake not set:', e)
+
+
 def main():
+    keep_awake()
     log('=== run start', 'DRY' if DRY else '', 'budget $%.0f' % BUDGET, 'spent $%.2f' % spent())
     brief = rd(ROOT / 'BRIEF.md')
 
