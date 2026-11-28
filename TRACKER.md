@@ -17,7 +17,7 @@ Older finished work lives in git history.
 ## Doing now (max 5 rows)
 | Job | Number it moves | Who | Status |
 |---|---|---|---|
-| Design v2: chooser decided from the checked research (`tools/research_round.py`) | learning | Opus high decides; Astra + Neon check; Fable verdict + new FINAL.md | running 2026-11-28 evening |
+| Design v2: chooser decided from the checked research (`tools/research_round.py`) | learning | Opus high decides; Astra + Neon check; Fable verdict + new FINAL.md | done: Astra, Neon, Fable all HAPPY (review/) |
 | Owner answers the 5 questions in DESIGN.md Appendix C | all four | owner | waiting: tomorrow |
 | Phase 1 step 1: the proof command (BACKLOG row 1), first measurement of one backtest and one round | all four | builders | waits for the owner's Go tomorrow |
 

@@ -56,4 +56,4 @@ Three things to know about this draft:
 (Total API spend on the design: $22.28)
 
 
-**Final fix round (after the research round):** the last reviewer text was applied to the design and the decision table. Verdicts: ASTRA NOT HAPPY, NEON HAPPY, FABLE HAPPY. Total API spend on the design: $24.42.
+**Final fix round (after the research round):** the last reviewer text was applied to the design and the decision table. Verdicts: ASTRA HAPPY (after one last disk-figure fix, review/ASTRA-final2.md), NEON HAPPY, FABLE HAPPY. Total API spend on the design: $24.42.
