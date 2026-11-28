@@ -17,7 +17,7 @@ Older finished work lives in git history.
 ## Doing now (max 5 rows)
 | Job | Number it moves | Who | Status |
 |---|---|---|---|
-| Write the design and specification (BRIEF §8) | all four | - | not started |
+| Write the design and specification (BRIEF §8): follow DESIGN-RUN.md | all four | Opus via API credits; Astra + Neon check | not started |
 
 ## Last done (max 3 rows)
 | Job | When |
