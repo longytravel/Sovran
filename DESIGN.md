@@ -66,15 +66,16 @@ All structures are allocated at full capacity at life start. Figures are for ful
 | Chooser state, active rule: 10,000 ideas × 9 KB (includes 32 × 64 B elite sketches) | 90 MB | No (fixed per idea) |
 | Warm rule states: 3 more rules × 10,000 × 6 KB (includes 32 × 64 B elite sketches) | 180 MB | No |
 | Already-tested filter, capacity 160 M tests, about 14.5 bits each | 290 MB | No (preallocated, never enlarged) |
+| Free-count index page cache (**predicted**) | 64 MB | No (fixed, allocated at life start) |
 | Ledger, top lists, write buffers (open index runs included) | 40 MB | No |
 | 12 workers × 16 MB (runtime and batch scratch) | 192 MB | No |
 | Heavy case extra (no trade list is held) | 16 MB | No |
 | Monitor | 30 MB | No |
-| **Normal private memory** | **≈ 0.88 GB** | |
+| **Normal private memory** | **≈ 0.94 GB** | |
 | Peak extras: cold-rule switch scan 160 MB, later-year grader 300 MB (Phase 2), restart read buffer 64 MB | +0.52 GB | Transient |
-| **Peak private memory** | **≈ 1.40 GB** | |
+| **Peak private memory** | **≈ 1.46 GB** | |
 | Price data in sealed shared memory: 28 pairs × 2.98 M bars × 20 B (M1 plus derived timeframes) | 1.67 GB (0.42 GB for the 7 qualification pairs) | No |
-| **Peak, everything counted** | **≈ 3.07 GB at full scale (1.40 + 1.67); ≈ 1.6 GB on the qualification workload (1.15 + 0.42)** | |
+| **Peak, everything counted** | **≈ 3.13 GB at full scale (1.46 + 1.67); ≈ 1.6 GB on the qualification workload (1.21 + 0.42)** | |
 
 The heavy case held 11.2 GB before because it kept 2.46 million trades in memory. Here every backtest folds its trades into a fixed-size running summary as they happen. The heavy case is therefore just one more 16 MB worker.
 
@@ -83,11 +84,11 @@ The heavy case held 11.2 GB before because it kept 2.46 million trades in memory
 - Each of those 4 rules also keeps, for that idea, its own 32 elite settings and scores (about 1.2 KB per rule) and its own exact windowed study state.
 - That is about 15 KB per idea: about 0.15 GB at 10,000 ideas, or 13 MB at 847 ideas.
 - To that add `parzen`'s bounded estimator state for each of the 4 rules. No source gives that state's size, so it is measured in step 1.5a and charged to the memory budget.
-- The full-scale peak becomes about 3.22 GB plus that state. The must is still met. The table above is for the provisional chooser.
+- The full-scale peak becomes about 3.28 GB plus that state. The must is still met. The table above is for the provisional chooser.
 
 **Free-count index cache.**
 - The unused-setting rule (7.1) keeps the resident pages of its free-count index in a fixed cache.
-- Its size is set and measured in step 1.5a and charged to the memory budget.
+- The free-count index keeps a fixed 64 MB page cache, allocated at life start (**predicted**). Normal private memory is 0.94 GB; the full-scale peak is 3.13 GB.
 - It does not grow with depth.
 
 ### 0.5 Storage: arithmetic
@@ -100,12 +101,13 @@ Per backtest, on the main machine:
 | Pick record in the exact tested-setting index (a duplicate of the row's key, so lost rows can be rebuilt) | 30 |
 | Rule score columns (6 offered rules × 4 B) | 24 |
 | Trade lists for good results only (~2% of tests × ~5 KB), until the 3 GB proof ring is full | ~100 |
+| Free-count index (**predicted**, band 8–80) | ~24 |
 | Metrics and logs | 20 |
-| **Total** | **~0.996 KB, so about 0.996 MB a round** (stretch under 1 MB, met narrowly; must under 5 MB) |
+| **Total** | **~1.02 KB, so 1.02 MB a round. Must met. Stretch missed under option B, met under option A (0.92 MB)** |
 
 Totals:
-- **50 M results:** 50 M × 0.822 KB rows = 41.1 GB. With the index, scores, proof ring and logs, about 48 GB. Fixed items bring it to **about 57 GB**: prices 5 GB, snapshots 1.2 GB, builds 2 GB, staging 1 GB.
-- **150 M results:** about **147 GB**.
+- **50 M results:** 50 M × 0.822 KB rows = 41.1 GB. With the index, the free-count index, scores, proof ring and logs, about 49 GB. Fixed items bring it to **about 58 GB**: prices 5 GB, snapshots 1.2 GB, builds 2 GB, staging 1 GB.
+- **150 M results:** about **150 GB**.
 
 Nothing needs to move off the machine at either size.
 
@@ -134,7 +136,7 @@ Nothing needs to move off the machine at either size.
 | Summary resolution (monthly sums, Chapter 6) | Scoring switches without re-runs | ~0.82 KB a test of disk (64-byte trade sketch included) | Monthly, fixed before Phase 1 freezes |
 | Filter capacity | Zero repeats at any depth | 290 MB fixed memory, never enlarged | 160 M tests (above the 150 M stretch). Past it, every positive is confirmed in the exact index |
 | Elites kept per idea (K) | Neighbour search near the best results | 1.6 KB per idea, plus 2 KB of elite trade sketches | K = 32 |
-| Pick lag (picks for one epoch use results up to two epochs back) | No idle workers, deterministic picks | Learning sees results 500 tests late (0.5% of a 101k benchmark) | Lag = 2 epochs of 250 |
+| Pick lag (picks for one epoch use results up to two epochs back) | No idle workers, deterministic picks | Learning sees results at most 500 tests late: two intervening epochs contain at most 500 issued picks (0.5% of a 101k benchmark) | Lag = 2 epochs of up to 250 |
 | Warm rules | Instant switch between registered rules | 60 MB per rule at 10k ideas | 3 warm rules plus the active one |
 | Checkpoint interval | Fast restart | Up to ≈ 307 MB of dirty pages every 10 rounds at full scale (≈ 0.03 s a round) | Every 10 rounds |
 | Proof option | Trade lists on hand | Disk | Good results only, in a 3 GB ring |
@@ -288,11 +290,11 @@ Every activity in a round, with its cost:
 
 | Activity | Cost per round | Depends on history? |
 |---|---|---|
-| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
+| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. The 15 ms estimate assumes four full epochs. Charge one idea-weight draw per idea per issued epoch. Free-count index updates add under 5 µs a pick with a warm cache (**predicted**, 7.6). Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% from 10⁶ to 10⁷ disqualifies it (7.6); the 10⁴ reading is reported, not gated | No: per-idea state is fixed-size |
 | Repeat check | 1,000 filter lookups ≈ 0.1 ms. Each positive is confirmed in the open runs or in one index partition of at most 1 MB | No: the filter is fixed, and partitions are split at 1 MB |
 | Run 1,000 backtests | Chapter 0 | No: only the practice window, which is fixed |
 | Update the chooser | 1,000 × O(1) updates of the idea's state | No |
-| Write results | 4 compressed blocks, about 1 MB, with one fsync per epoch | No: append only |
+| Write results | Write one compressed block and perform one epoch fsync per issued epoch (with four full epochs: 4 blocks, about 1 MB) | No: append only |
 | Fold index keys | At each checkpoint, the new keys (at most 10,000) are folded into their partitions. Only touched partitions, each at most 1 MB, are rewritten. Each partition generation is sealed at the checkpoint, and keys arriving later go to the bounded local deltas (5.2). Measured in step 1.2 | No: bounded by keys per fold and partition size |
 | Checkpoint | Dirty pages only, every 10 rounds. 10,000 tests touch at most 10,000 ideas: 90 MB chooser + 180 MB warm-rule states + about 9,300 filter pages × 4 KB ≈ 37 MB, so at most ≈ 307 MB (≈ 60 MB at 847 ideas). This takes ≈ 0.3 s at 1 GB/s | No |
 | Metrics for the picture | One fixed-size sketch per round (~2 KB) | No |
@@ -302,7 +304,7 @@ Every activity in a round, with its cost:
 - replaying history;
 - rebuilding indexes;
 - scanning "all results";
-- a full re-check after an interrupted round. There is no "round" state to re-check, because work is committed in 250-test epochs.
+- a full re-check after an interrupted round. There is no "round" state to re-check, because work is committed in epochs of up to 250 tests.
 
 **The only history scans are explicit, counted jobs:**
 - a switch to a scoring rule that is not warm (Chapter 6). This job pauses new epochs until it commits, so no old-rule pick is issued after the switch;
@@ -321,8 +323,8 @@ Every activity in a round, with its cost:
 
 | | Round 1,000 (1 M results) | Round 20,000 (20 M results) | 50 M results |
 |---|---|---|---|
-| Qualification world (847 ideas, 7 pairs): normal / peak | 0.63 / 1.15 GB private + 0.42 GB prices | Same | Same |
-| Full scale (10,000 ideas, 28 pairs): normal / peak | 0.88 / 1.40 GB private + 1.67 GB prices | Same | Same |
+| Qualification world (847 ideas, 7 pairs): normal / peak | 0.69 / 1.21 GB private + 0.42 GB prices | Same | Same |
+| Full scale (10,000 ideas, 28 pairs): normal / peak | 0.94 / 1.46 GB private + 1.67 GB prices | Same | Same |
 
 The figures are the same at every depth because nothing is sized by depth.
 - The filter (290 MB) is preallocated and written through once at start, so it is resident from the first round. It is never enlarged.
@@ -365,9 +367,9 @@ How memory is measured and kept flat:
 
 | Option | Kept per test | Disk a round | Disk at 50 M | Notes |
 |---|---|---|---|---|
-| A. Summary only | Row, plus reproducibility (data hash, build hash, settings) | 0.90 MB | 54 GB | A trade list is rebuilt on demand in about 0.1 s per test |
-| **B. A, plus trade lists of good results (3 GB ring)** | A, plus ~2% of tests × ~5 KB | **0.996 MB** | **57 GB** | Default. Proof re-runs also check determinism: the row must match bit for bit |
-| C. A, plus a daily equity series for every test | +~2 KB | ~3.0 MB | ~157 GB | Meets the must; fails the 60 GB stretch |
+| A. Summary only | Row, plus reproducibility (data hash, build hash, settings) | 0.92 MB | 55 GB | A trade list is rebuilt on demand in about 0.1 s per test |
+| **B. A, plus trade lists of good results (3 GB ring)** | A, plus ~2% of tests × ~5 KB | **1.02 MB** | **58 GB** | Default. Proof re-runs also check determinism: the row must match bit for bit |
+| C. A, plus a daily equity series for every test | +~2 KB | ~3.0 MB | ~158 GB | Meets the must; fails the 60 GB stretch |
 | D. Full trade list for every test | +~60 KB | ~60 MB | ~3 TB | Fails the must (old behaviour) |
 
 ### 5.4 Disk totals on the main machine
@@ -376,11 +378,12 @@ How memory is measured and kept flat:
 |---|---|---|---|---|
 | Rows | 0.82 GB | 16.4 GB | 41.1 GB | 123.3 GB |
 | Exact index (pick journal), score columns, logs | 0.07 GB | 1.4 GB | 3.7 GB | 11 GB |
+| Free-count index (~24 B a test, **predicted**) | 0.02 GB | 0.5 GB | 1.2 GB | 3.6 GB |
 | Proof ring (cap 3 GB) | 0.1 GB | 2 GB | 3 GB | 3 GB |
 | Prices: 28 pairs, 2003–2026, 20 B a bar | 5 GB | 5 GB | 5 GB | 5 GB |
 | Two snapshot generations | 1.2 GB | 1.2 GB | 1.2 GB | 1.2 GB |
 | Builds, staging | 3 GB | 3 GB | 3 GB | 3 GB |
-| **Total** | **≈ 10 GB** | **≈ 29 GB** | **≈ 57 GB** | **≈ 147 GB** |
+| **Total** | **≈ 10 GB** | **≈ 29.5 GB** | **≈ 58 GB** | **≈ 150 GB** |
 | Temporary peaks (new score column, top-up staging, build) | +2 GB | +2 GB | +2 GB | +2 GB |
 | Move staging (Phase 2, only while moving; 5.5) | +2 GB | +2 GB | +2 GB | +2 GB |
 
@@ -388,7 +391,7 @@ How memory is measured and kept flat:
 - The robot ships its journals, recorded broker bars (deployment warm-up bars included), recorded account frames and deal costs every day.
 - They come to about 3–11 MB a day, or at most about 4 GB a year.
 - They are kept on the main machine in a robot-archive area capped at 20 GB (5.6). Older sealed packs move off the machine by 5.5, and nothing is deleted.
-- This adds at most 20 GB, so the 150 M total stays under 170 GB.
+- This adds at most 20 GB, so the 150 M total stays at about 170 GB, under the 200 GB must.
 
 ### 5.5 Moving data off the machine (designed now, built in Phase 2, not needed below about 150 M results)
 
@@ -583,7 +586,7 @@ The **luck ledger** is an append-only file with a hash chain. It records:
 - Random numbers come from a counter-based generator keyed by (life seed, epoch, slot, purpose).
 - **Picks are therefore a pure function of seed and committed results**, whatever the timing.
 
-**Level 1: which idea (90% of each epoch).** The provisional rule is discounted Thompson sampling with Gaussian posteriors (the discounted-TS form).
+**Level 1: which idea (90% of issued picks).** The provisional rule is discounted Thompson sampling with Gaussian posteriors (the discounted-TS form).
 - **What each idea keeps:**
   - a discounted test count, a discounted sum of rewards and a discounted sum of squared rewards. A test's reward is 1 if its result is good under the active rule and 0 otherwise. Old tests fade with a half-life of 2,000 of the idea's own tests, so worked-out neighbourhoods fade;
   - a 64-bin score histogram;
@@ -606,8 +609,9 @@ The **luck ledger** is an append-only file with a hash chain. It records:
 - **G, greedy.** Ideas are weighted by their discounted posterior mean times the top-100 chance, with no random draw. Like every idea rule, it is run both with and without the 10% floor (7.6).
 - **C, uniform.** Ideas are drawn uniformly. This is a reference that shows whether the idea layer adds anything.
 
-**Level 1b: exploration floor (10% of each epoch; switched off only if a 0%-floor configuration is frozen).**
-- Each pick is a uniform random idea with uniform random untested settings.
+**Level 1b: exploration floor (10% of issued picks; switched off only if a 0%-floor configuration is frozen).**
+- At 10%, reserve every tenth issued pick for uniform exploration among eligible ideas with capacity. Carry the count across epoch boundaries.
+- Each such pick is a uniform random idea with uniform random untested settings.
 - This keeps every idea alive, and it is a continuous internal random baseline.
 
 **Level 2: which settings inside the chosen idea (provisional: the fixed card).**
@@ -734,6 +738,7 @@ So the test decides, before the chooser is frozen.
 - **Decoys.** 20 decoy ideas hold copies of planted answers with at least 95% trade overlap, scoring 0.05–0.10 below them.
 - **Late arrivals.** At round 5,000, 1,000 new ideas join, which stands for new parts. 10 of them hold one planted answer each, for 110 in all.
 - **Length.** 10,000 rounds of 1,000 tests, so 10⁷ tests a run.
+- **Calibration.** Before the pre-registration hash, the generator is tuned on calibration seeds 101–105, never reused, until R's median final planted share is between 15% and 40%.
 
 **Seeds.**
 - **Learning runs:** landscape seeds 1–30. Every configuration and R run once on each landscape, with the same chooser seed for that landscape, so results are paired.
@@ -790,8 +795,8 @@ So the test decides, before the chooser is frozen.
 2. Best-score fraction above R's on at least 24 of 30 seeds.
 3. Median share of the 10 late planted answers found at least R's median, so no exploration is lost.
 4. On at least 27 of 30 seeds, at least one new planted answer is found in every 500-round block, until 90% of the planted answers then present are found.
-5. Exact repeats 0. Near-copy share of good results no higher than R's, and under 5%.
-6. Cost per pick at 10⁷ at most 1.2 × its value at 10⁴, for both the median and the 99th percentile. Median under 0.1 ms.
+5. Exact repeats 0. Near-copy share of good results under 5%. R's share is reported, not gated.
+6. Cost per pick at 10⁷ at most 1.2 × its value at 10⁶, for both the median and the 99th percentile. Median under 0.1 ms. The 10⁴ reading is reported, not gated.
 7. Memory at 10⁷ at most 1.10 × memory at 10⁶.
 8. Restart to first pick under 10 s at 11,000 ideas. Picks after a kill equal the unkilled twin's.
 9. Byte-identical picks on all reruns.
@@ -816,7 +821,8 @@ So the test decides, before the chooser is frozen.
 **Predictions, written before the run.**
 - **Card configurations (T, U, G and C, each at both floors):**
   - cost per pick about 15 µs median (Chapter 4: about 15 ms per 1,000 picks), flat within 5% from 10⁴ to 10⁷ tests;
-  - chooser memory about 0.39 GB at 11,000 ideas (290 MB filter plus about 9 KB per idea), flat within 1%.
+  - chooser memory about 0.45 GB at 11,000 ideas (290 MB filter, 64 MB free-count cache, plus about 9 KB per idea), flat within 1%.
+- **Free-count index:** free-count updates add under 5 µs to the median pick with a warm cache (**predicted**).
 - **`parzen` configurations:**
   - no source states `parzen`'s pick cost, so the predicted band is wide: 20–500 µs, flat in windowed mode;
   - memory about 15 KB more per idea, plus `parzen`'s bounded estimator state for the active rule and the 3 warm rules.
@@ -1052,10 +1058,10 @@ The robot ships its recorded broker bars (deployment warm-up bars included), rec
 | Overhead a round | ≤ 30 / ≤ 5 s | **≈ 1.5 s** | Picks 0.05 + 4 fsyncs 0.08 + checkpoint share 0.1 + tail idle ~1.0 (longest tests first, lag-2 pipeline) + monitor 0.2. Both met |
 | Backtests per 24 h | 700k / 2.8 M | **≈ 5.7 M** (range 3.4–11.5 M) | 86,400 ÷ 15 × 1,000, less one planned restart (+4 s). Both met |
 | Flat with depth | ±8% / ±5%, and 847→10k ideas | **Within 2%** | Each possible repeat needs at most one partition lookup. Each checkpoint folds at most 10,000 new keys and reads only the partitions they touch, each at most 1 MB (Chapter 4). The idea draw goes from 1 to 3 ms. Both met |
-| Memory peak | < 6 / < 3 GB | **1.6 GB qualification; 3.07 GB full scale**, with restart, heavy case, scan and grader overlapping | Chapter 0.4: 1.15 + 0.42 and 1.40 + 1.67. Must met. Stretch met on the qualification workload. At full scale, 3.07 GB is just over the 3 GB line, so the stretch is not met there. If step 1.5a freezes a `parzen` configuration: + ≈ 0.15 GB at full scale (≈ 3.22 GB), plus its bounded estimator state for the active rule and the 3 warm rules, measured in 1.5a; must still met |
+| Memory peak | < 6 / < 3 GB | **1.6 GB qualification; 3.13 GB full scale**, with restart, heavy case, scan and grader overlapping | Chapter 0.4: 1.21 + 0.42 and 1.46 + 1.67. Must met. Stretch met on the qualification workload. At full scale, 3.13 GB is just over the 3 GB line, so the stretch is not met there. If step 1.5a freezes a `parzen` configuration: + ≈ 0.15 GB at full scale (≈ 3.28 GB), plus its bounded estimator state for the active rule and the 3 warm rules, measured in 1.5a; must still met |
 | Memory growth | ≤ 50 / < 10 MB per 1,000 rounds | **< 2 MB per 1,000 rounds** | All capacity is preallocated; the filter is never enlarged; arenas are freed per batch. Every chooser configuration must also pass the 10⁶→10⁷ memory line of 7.6 before it can be frozen |
-| Disk a round | < 5 / < 1 MB | **0.996 MB** (band 0.65–1.15) | Chapter 0.5. Must met; stretch met narrowly (option A: 0.90 MB) |
-| Disk total | ≤ 200 / ≤ 60 GB at 50 M | **57 GB at 50 M; 147 GB at 150 M**; peaks +2 GB (+2 GB move staging while moving); nothing moved | Chapter 5.4 |
+| Disk a round | < 5 / < 1 MB | **1.02 MB** (band 0.66–1.23) | Chapter 0.5. Must met; stretch missed under option B, met under option A (0.92 MB) |
+| Disk total | ≤ 200 / ≤ 60 GB at 50 M | **58 GB at 50 M; 150 GB at 150 M**; peaks +2 GB (+2 GB move staging while moving); nothing moved | Chapter 5.4 |
 | Learning benchmark | 4/5 seeds: best ≥ 1.80 and ≥ 2 ideas ≥ 1.5; beat random on every seed / the same within 50k tests | **Must: 4–5 of 5 seeds; unique good results per test ≥ 3× matched random. Stretch: about 3 of 5 seeds at 50,000 tests, not promised** | For the provisional chooser (discounted Thompson sampling plus the card, 10% floor): 45% of tests are neighbour tests, at the observed 12× hit rate against non-neighbour tests. The chooser actually run is the head-to-head winner (7.6). If it is not the provisional one, this prediction is restated with the same arithmetic in step 1.5b, before any real seed. The stretch is read at the 50,000-test mark of the same runs. The better old chooser needed about 101,000 tests to reach 1.795–1.891. It is judged after the landscape gate |
 | Share of good results | 2nd half > 1st half, every seed | **Higher by 30–100%** | Concentration in idea draws rises as counts accumulate |
 | Keeps finding | Every 500-round block until 90% found / 95% | **Until ≥ 95%** | The 10% floor gives 50,000 random tests a block. Over 847 ideas that is about 59 tests per idea a block; over 10,000 ideas, about 5. New ideas get up to 50 introductory tests, never more than the legal grid size. Report peak discoveries separately. On input 4's fixed landscape, count each planted idea once, at its first qualifying discovery. Every 500-round block starting below 90% coverage must yield a new planted idea. Also report the 95% stretch |
@@ -1080,7 +1086,7 @@ The robot ships its recorded broker bars (deployment warm-up bars included), rec
 | Target | Must / Stretch | Predicted |
 |---|---|---|
 | Rounds in one life | 20,000 / 60,000 | Met: 3.5 / 10.4 days at 15 s a round, with nothing growing |
-| Stored results | 50 M / 150 M | Met: filter capacity 160 M (past it, positives are confirmed in the exact index); disk 57 / 147 GB |
+| Stored results | 50 M / 150 M | Met: filter capacity 160 M (past it, positives are confirmed in the exact index); disk 58 / 150 GB |
 | Ideas | 10,000 / 30,000 | Met: 65,536 slots; chooser 90 / 270 MB |
 | Parts | 300 / 900 | Met: 65,536 ids; build time grows with parts and is measured |
 | Pairs | 28 / all broker pairs | 28 met; each extra pair adds 60 MB of prices |
@@ -1120,10 +1126,10 @@ Each step proves one number before the next starts. A failed step is fixed befor
 | Step | Build | Proves (one number) | Exam test |
 |---|---|---|---|
 | 1.1 | Minimal engine; the 847-world parts with their golden cases (shared engine); cost part; summary; random picks; in-memory results | **Cost of one backtest** (light, M1, heavy) and **flat round time**, measured on real qualification rounds at shallow depth, 5 repeats, compared with the Chapter 0.3 predictions | First step |
-| 1.2 | Result store, summary rows, exact tested-setting index (the pick journal), score of record | **Disk a round** (predicted 0.996 MB), plus disk read speed and index lookup and fold time with cold partitions | (Flat numbers, disk) |
+| 1.2 | Result store, summary rows, exact tested-setting index (the pick journal), score of record | **Disk a round** (predicted 1.02 MB), plus disk read speed and index lookup and fold time with cold partitions | (Flat numbers, disk) |
 | 1.3 | Epoch commit, snapshots, manifest, restart | **Restart round time** (19 s, with index partitions cold), and identical picks after random kills | Kill at any moment |
 | 1.4 | Measure at two depths early: rounds 100 and 1,100 on made-up scores, then real batches | **Early memory and time slope** (< 2 MB per 1,000 rounds; within 2%). The memory-growth target itself is read over at least 5,000 rounds in step 1.7 | Flat numbers (early) |
-| 1.5a | Filter and near-copy sketches. The unused-setting rule with its free-count index. The 16 configurations: idea rules T, U, G and C, each with the card or windowed `parzen` (pinned release), each with a 10% or 0% floor. R, and the generated landscape. Commit the pre-registration hash to the ledger, then run the head-to-head (7.6) | **Head-to-head winner** meets the 7.6 pass line on 30 landscape seeds, with cost per pick flat at 10⁴, 10⁶ and 10⁷ tests, nearly exhausted grids included. If no configuration qualifies: stop and report | Learning (choice of chooser), Fair comparisons |
+| 1.5a | Filter and near-copy sketches. The unused-setting rule with its free-count index. The 16 configurations: idea rules T, U, G and C, each with the card or windowed `parzen` (pinned release), each with a 10% or 0% floor. R, and the generated landscape, tuned on calibration seeds 101–105 (7.6). Commit the pre-registration hash to the ledger, then run the head-to-head (7.6) | **Head-to-head winner** meets the 7.6 pass line on 30 landscape seeds, with cost per pick flat from 10⁶ to 10⁷ tests (the 10⁴ reading reported), nearly exhausted grids included. If no configuration qualifies: stop and report | Learning (choice of chooser), Fair comparisons |
 | 1.5b | Freeze the winner into the life config. Restate its learning predictions if it is not the provisional configuration. Input 4's fixed landscape | **Keeps finding:** peak discoveries reported separately. On input 4's fixed landscape, each planted idea is counted once, at its first qualifying discovery. Every 500-round block starting below 90% coverage must yield a new planted idea. The 95% stretch is also reported. Plus same-picks determinism, including a broken-version test | Learning (stall part), Speed change |
 | 1.6 | Five real 847-idea exam seeds plus matched random for the frozen 1.5b chooser, under a dated comparison rule | **Learning benchmark** | Learning, Fair comparisons |
 | 1.7 | Generated parts and ideas (300 parts, 10,000 ideas, 28 pairs). Preload 30 M results. Grow to 20,000 rounds on made-up scores. Run matched real batches at rounds 1,000 and 20,000, with restarts and the heavy case | **Round 20,000 within 8% of round 1,000**, plus memory peak, memory growth over rounds 1,000–20,000 (at least 5,000 rounds; must ≤ 50 MB per 1,000 rounds), and disk total | Scale, Flat numbers, Heavy case |
