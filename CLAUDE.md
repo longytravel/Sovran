@@ -1,0 +1,48 @@
+# Sovran: working rules
+
+Start with `START.md`, then `BRIEF.md`.
+
+## Focus
+- The goal is the mission in BRIEF.md: speed, learning, memory, storage,
+  and one system shared by the backtester, search and robot.
+- Before starting a job, name which number it moves. No number, no job.
+- Rare edge cases get one line in TRACKER.md under "Parked", unless they
+  break the goal or a test. No review rounds on parked items.
+
+## Talking to the owner
+- Say "solved" or "not solved yet" first, in plain words.
+- Status is at most 5 bullets: what changed, did it work (one measured
+  number), what is next, and any yes/no decision needed.
+- Every number says whether it was measured end-to-end or is an estimate.
+- No time estimates unless they come from the plan's own sizing.
+- No internal code names or builder jargon in anything the owner reads.
+
+## One tracker
+- TRACKER.md is the only list of work. Every job started gets a row and
+  keeps it until it is done or parked. Nothing lives only in a chat.
+- Update it before ending any session, and before any context clear.
+- When the owner says "Go" or "carry on", do the top row of "Doing now".
+
+## Proof before claims
+- A speed fix counts only when a timed run of the WHOLE round, against the
+  frozen baseline, is faster, with the same picks. Bytes saved or one
+  faster function do not count.
+- Check the measuring tool first: its clock, what it counts, and that it
+  fails on a known-bad case.
+- After every merge, re-time the whole round. A merge that makes it slower
+  is reverted.
+
+## Safety
+- Before deleting or moving anything, check that no running process uses
+  it. Never clean up what a live run or the robot needs.
+- Stop helper agents and background jobs as soon as they finish. Check
+  free memory and disk before starting more.
+- Never restart a live run on new code without a short smoke test first.
+- Heavy helper jobs run at low priority, one at a time, so they never slow
+  the robot.
+
+## Helpers
+- Spare usage means Claude helpers (Opus, Sonnet, Haiku). Use Codex only
+  when the owner says so.
+- When starting a team of helpers, list every lane by name and check each
+  one received its brief.
