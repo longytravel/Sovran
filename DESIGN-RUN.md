@@ -1,7 +1,12 @@
 # How to deliver the design (do this when the owner says "Go")
 
 Goal: `DESIGN.md`, the detailed design and specification that BRIEF.md §8 asks for.
-Written by Opus through the owner's API credits, then checked by Astra and Neon until both say HAPPY.
+Written by Opus through the owner's API credits, checked by Astra and Neon until both say HAPPY, then
+an overview check and the final answer by Fable.
+
+**Models (owner, fixed):** writer and merger **Opus 5.5 high** (`claude-opus-5-5`, effort high, API);
+**Astra 6.2 high** (Codex); **Neon max** (`gemini-4-neon-xhigh`, the highest Neon level);
+**Fable 5.2 high** (`claude-fable-5-2`, effort high, API; it always thinks) for the overview and final review.
 A design, not code. Phase 1 chapter first (BRIEF rule 18 and §8 item 13).
 
 ## 1. Set up the API credits (once)
@@ -12,14 +17,14 @@ A design, not code. Phase 1 chapter first (BRIEF rule 18 and §8 item 13).
 - NEVER print, log or commit the key. NEVER set `ANTHROPIC_API_KEY`.
 - Write the script at `tools/api.py`. Stream every call. Before each call, run `count_tokens` and refuse
   to send if the worst case is over that step's cap. Print model, tokens in/out and cost after each call.
-  Model `claude-opus-5-5`, effort high (xhigh for the check step), `max_tokens` 128000.
+  Effort high on every call, `max_tokens` 128000. Prices per million tokens in/out: Opus $4/$20, Fable $8/$40.
   If a reply stops at `max_tokens`, split that step by BRIEF §8 item and run again.
-- **Budget: $30 in total for the whole job.** Stop and ask the owner before going over.
+- **Budget: $40 in total for the whole job.** Stop and ask the owner before going over.
 
 ## 2. Write
 1. **Write:** Opus gets BRIEF.md only and writes `DESIGN.md`, answering every item in §8, in that order,
    opening with the Phase 1 chapter (how speed, memory, learning and storage stay under control, with arithmetic).
-2. **Self-check:** a second Opus call (xhigh) gets BRIEF.md and DESIGN.md. It lists every §8 item and
+2. **Self-check:** a second Opus call gets BRIEF.md and DESIGN.md. It lists every §8 item and
    §7 exam test that the design misses or gets wrong, then outputs the fixed DESIGN.md. Keep both versions.
 
 ## 3. Astra and Neon check
@@ -44,8 +49,25 @@ arithmetic; a broken fixed rule (one system, scoring choice, Phase 1 first). Sty
 2. Astra and Neon each check ONLY their own blockers: HAPPY or NOT HAPPY plus exact remaining text.
 3. Repeat step 4 until both are HAPPY, at most 3 rounds. If still NOT HAPPY after 3, report what is left.
 
-## 5. Finish
-- Commit `DESIGN.md`, `review/`, `tools/api.py` by path. Push.
+## 5. Fable overview check
+Once Astra and Neon are both HAPPY, Fable (API) gets BRIEF.md, DESIGN.md and every review and merge log.
+It judges the WHOLE design, in at most 900 words:
+- Does it hang together as one system, and will it deliver the mission (speed, learning, memory, storage)?
+- Is the Phase 1 chapter's arithmetic believable? Which predicted number is most likely to be missed, and why?
+- The three biggest risks the reviewers missed.
+- Verdict HAPPY or NOT HAPPY, with exact replacement text for each blocker. Same blocker rules as step 3.
+Save as `review/FABLE.md`. If NOT HAPPY: Opus merges Fable's blockers (as step 4.1), then Astra and Neon
+check only that the change broke none of their points, then back to Fable. At most 2 rounds.
+
+## 6. Fable final answer
+Fable (API) writes `FINAL.md` for the owner, under 500 words, plain words, no jargon:
+- "Ready to build" or "not ready", first.
+- The design in five sentences: the language(s), how one system works, how the four numbers stay under control.
+- The predicted four numbers against Must and Stretch, each marked predicted.
+- The three biggest risks and the first three build steps.
+- Each reviewer's final verdict, and total API spend.
+
+## 7. Finish
+- Commit `DESIGN.md`, `FINAL.md`, `review/`, `tools/api.py` by path. Push.
 - TRACKER.md: move this job to "Last done"; the next "Doing now" is BACKLOG row 1 (the proof command).
-- Report to the owner in the `/progress` shape, plus: each reviewer's verdict, total API spend, and the
-  design's predicted four numbers.
+- Report to the owner: paste FINAL.md.
