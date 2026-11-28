@@ -576,7 +576,7 @@ A detailed specification and design, not code. It must include the following.
 15. **Running unattended.** The search and the robot run day and night with nobody watching.
    - How a stalled or dead run, low disk, low memory or a leftover job is spotted, and how fast.
    - Which safe fixes happen by themselves, and which are never automatic (deleting anything in use, changing trading settings).
-   - How the owner gets one short plain-English morning summary (the four numbers, robot match rate, yes/no decisions) and an alert only when a decision is needed. Messages go by Telegram, never email.
+   - How the owner gets one short plain-English morning summary (the four numbers, robot match rate, yes/no decisions) and an alert only when a decision is needed.
 
 ## 9. Freedom
 
