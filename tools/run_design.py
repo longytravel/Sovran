@@ -20,6 +20,8 @@ DRY = '--dry' in sys.argv
 OPUS, FABLE = 'claude-opus-5-5', 'claude-fable-5-2'
 PRICE = {OPUS: (4, 20), FABLE: (8, 40)}
 MAX_ROUNDS, MAX_FABLE_ROUNDS = 3, 2
+# Child processes get no console window of their own (nothing pops up on screen).
+NOWIN = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 # Call Codex's real entry point (the npm .cmd wrapper mangles quoted arguments).
 CODEX_JS = os.path.join(os.environ.get('APPDATA', ''), 'npm', 'node_modules', '@openai', 'codex', 'bin', 'codex.js')
 
@@ -162,7 +164,7 @@ def astra(prompt_file, out_name):
            'You are ASTRA. Read %s and follow it exactly. Write your answer ONLY to review/%s. '
            'No other file changes, no commits.' % (prompt_file, out_name)]
     logf = open(REV / (out_name + '.log'), 'w', encoding='utf-8')
-    return subprocess.Popen(cmd, cwd=ROOT, stdout=logf, stderr=subprocess.STDOUT), out
+    return subprocess.Popen(cmd, cwd=ROOT, stdout=logf, stderr=subprocess.STDOUT, creationflags=NOWIN), out
 
 
 def neon(bundle_text, out_name):
@@ -175,7 +177,7 @@ def neon(bundle_text, out_name):
            % bundle.name, '--model', 'gemini-4-neon-xhigh', '--output-format', 'text']
     e = dict(os.environ, AGY_CLI_DISABLE_AUTO_UPDATE='true')
     return subprocess.Popen(cmd, cwd=ROOT, env=e, stdout=open(out, 'w', encoding='utf-8'),
-                            stderr=open(REV / (out_name + '.err'), 'w', encoding='utf-8')), out
+                            stderr=open(REV / (out_name + '.err'), 'w', encoding='utf-8'), creationflags=NOWIN), out
 
 
 def wait_all(jobs, limit=3600):
@@ -339,10 +341,10 @@ def main():
     t = t.replace('| not started |', '| done: see FINAL.md, review/run.log |', 1)
     wr(ROOT / 'TRACKER.md', t)
     paths = ['DESIGN.md', 'FINAL.md', 'TRACKER.md', 'review', 'tools/run_design.py']
-    subprocess.run(['git', 'add', '--'] + paths, cwd=ROOT)
+    subprocess.run(['git', 'add', '--'] + paths, cwd=ROOT, creationflags=NOWIN)
     subprocess.run(['git', 'commit', '-q', '-m', 'Design delivered by the unattended run (Opus, Astra, Neon, Fable); spend $%.2f' % spent(),
-                    '--'] + paths, cwd=ROOT)
-    subprocess.run(['git', 'push', '-q'], cwd=ROOT)
+                    '--'] + paths, cwd=ROOT, creationflags=NOWIN)
+    subprocess.run(['git', 'push', '-q'], cwd=ROOT, creationflags=NOWIN)
     log('=== run done. Spend $%.2f. FINAL.md written.' % spent())
 
 
