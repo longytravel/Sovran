@@ -9,6 +9,8 @@
 
 **The first rule: one system.** Every part is written once. That one copy runs in the backtester, the search and the robot. Never two copies. Every backtest can trade live.
 
+**Prove the four core numbers first (rule 18).** Phase 1 builds only the search core at real scale and proves speed, memory, learning and storage stay under control together. Everything else (robot, broker failures, limits, data upkeep, views) is designed now and built only after Phase 1 passes. Edge cases are parked.
+
 **The scoring rule is a choice.** As in MetaTrader 5, the owner picks what to optimise for: net profit, Sharpe, balance, or a custom rule such as a straight equity curve (high R²).
 - **Default:** Sharpe, with a floor of 50 trades a year and partial credit below it.
 - Switching between rules that use each backtest's kept summary re-ranks past results with no backtest re-run and loses no learning. Other rules may need re-runs. Each re-run is counted and reported separately from chooser repeats (rule 5).
@@ -266,6 +268,10 @@ Honest status: the reference pack does not yet exist in this form. It is being p
     - "Solved or not" first.
     - Always the four core numbers.
     - "Made-up test scores" said up front for any practice run.
+18. **Prove the four core numbers first (owner, 2026-11-28).** Build in two phases.
+    - **Phase 1, core proof.** Build only what the search needs to run at real scale: the engine, the parts it runs, the chooser, what is kept, and restart. Parts are still written once (rule 1), so the robot can use them later. Phase 1 passes when one life shows speed, memory, learning and storage all under control together: the section 7 tests "First step", "Flat numbers", "Scale", "Learning" and "Kill at any moment".
+    - **Phase 2, everything else.** The robot, broker failures, order caps, limits, data upkeep, moving data off the machine, the owner's views. Design them now, but build none of them until Phase 1 passes, unless one blocks a Phase 1 test.
+    - **In Phase 1 a review may block on three things only:** the measurement is real; the picks are the same as before; none of the four numbers got worse. Every other finding goes on one line in the parked list.
 
 ## 5. What went wrong before
 
@@ -564,7 +570,8 @@ A detailed specification and design, not code. It must include the following.
 10. **Restarts and kills,** for both the search and the robot.
 11. **Predicted numbers for every target,** with the arithmetic.
 12. **The biggest risks,** and what you would do about each.
-13. **A build plan in small steps.** The first step is the measurement in section 7. Each step proves one number before the next step starts.
+13. **A build plan in small steps,** in the two phases of rule 18. The first step is the measurement in section 7. Each step proves one number before the next step starts. Phase 2 steps start only after Phase 1 passes.
+    - Open the design with **one chapter on how speed, memory, learning and storage stay under control**, with the arithmetic, before any other part.
 14. **How each exam test will be run,** and which inputs from section 3 it uses.
 15. **Running unattended.** The search and the robot run day and night with nobody watching.
    - How a stalled or dead run, low disk, low memory or a leftover job is spotted, and how fast.

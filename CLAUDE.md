@@ -8,6 +8,13 @@ Start with `START.md`, then `BRIEF.md`.
 - Before starting a job, name which number it moves. No number, no job.
 - Rare edge cases get one line in BACKLOG.md under "Parked", unless they
   break the goal or a test. No review rounds on parked items.
+- **Phase 1 first (BRIEF rule 18).** Until speed, memory, learning and
+  storage are proven under control together, build only the search core.
+  Robot, broker failures, limits, data upkeep and views wait in BACKLOG.md.
+- **In Phase 1 a reviewer may block on three things only:** the measurement
+  is real; the picks are the same; none of the four numbers got worse.
+  Put those three questions at the top of every review brief. Anything else
+  is one line in "Parked", never a prerequisite, never another round.
 
 ## Talking to the owner
 - Say "solved" or "not solved yet" first, in plain words.
@@ -51,7 +58,5 @@ Start with `START.md`, then `BRIEF.md`.
   the robot.
 
 ## Helpers
-- Spare usage means Claude helpers (Opus, Sonnet, Haiku). Use Codex only
-  when the owner says so.
 - When starting a team of helpers, list every lane by name and check each
   one received its brief.
