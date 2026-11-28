@@ -22,5 +22,5 @@ Older finished work lives in git history.
 | Job | When |
 |---|---|
 | Phase 1 rule: prove the four numbers first, edge cases parked, 3-question review limit (BRIEF rule 18) | 2026-11-28 |
+| `/progress` status command; free memory/disk floors at session end; unclear-message rule | 2026-11-28 |
 | Split into TRACKER (now) and BACKLOG (later), 40-line cap enforced | 2026-11-28 |
-| Rule hooks: start check, per-message reminder, end-of-round clean-up check | 2026-11-28 |

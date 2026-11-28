@@ -23,6 +23,10 @@ Start with `START.md`, then `BRIEF.md`.
 - Every number says whether it was measured end-to-end or is an estimate.
 - No time estimates unless they come from the plan's own sizing.
 - No internal code names or builder jargon in anything the owner reads.
+- Owner messages are often short or have typos. Take the reading that fits
+  the top job in TRACKER.md "Doing now". Ask one short question only when
+  two readings would lead to different actions.
+- `/progress` gives the standard status. Use the same shape for any status.
 
 ## Tracker and backlog
 - TRACKER.md is the now page, max 40 lines: the four numbers, "Doing now"

@@ -15,6 +15,19 @@ process.stdin.on('end', () => {
     const problems = [];
 
     const fs = require('fs');
+    const os = require('os');
+    const GB = 2 ** 30;
+    const freeRam = os.freemem() / GB;
+    const st = fs.statfsSync(dir);
+    const freeDisk = (st.bavail * st.bsize) / GB;
+    if (freeRam < 4) {
+      problems.push('Free memory is ' + freeRam.toFixed(1) + ' GB (floor 4 GB). Stop finished helpers and ' +
+        'background jobs, then say which processes hold the most memory.');
+    }
+    if (freeDisk < 50) {
+      problems.push('Free disk is ' + freeDisk.toFixed(0) + ' GB (floor 50 GB). Delete scratch copies and ' +
+        'build folders this work made, after checking nothing running uses them.');
+    }
     const tracker = fs.readFileSync(require('path').join(dir, 'TRACKER.md'), 'utf8');
     const lines = tracker.replace(/\s+$/, '').split('\n').length;
     if (lines > 40) {
