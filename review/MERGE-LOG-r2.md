@@ -1,0 +1,6 @@
+| # | Reviewer | Blocker | Where applied |
+|---|---|---|---|
+| 1 | ASTRA | Scores come from retained observations or, when those are insufficient, from replay, stored against the original serial. Step 2.1 counts only the necessary replays. | 6.2 ("Score of record", first bullet); 6.3 (daily-equity row); 13, step 2.1; 14 ("How Switch at depth is run", step 5) |
+| 2 | ASTRA | A replay-based switch rebuilds all rule-dependent chooser state through the frozen serial and commits ranking and state together before any pick. | 6.4 item 6 (publication sentence, keeping the "every original has a score" condition); 14 ("How Switch at depth is run", step 5) |
+| 4 | ASTRA | Each partition generation is sealed at checkpoint. Later writes go to bounded local deltas. Verified sealed generations may move regardless of recent access. Cold partitions and rows stream through the 2 GB staging budget. | 5.2 (sealing rule, new-keys and filter bullets); 4 ("Fold index keys" row); 5.5 (what can move, resident cache, staging, what is kept locally, bringing it back); 6.4 item 4; 10.1 ("Exact index partitions" row); 14 ("Move and restore") |
+| 5 | ASTRA | Robot replay and takeover milestones are moved out of steps 2.3–2.4. They are verified at step 2.5, after the host is built and before deployment. | 13, steps 2.3, 2.4 and 2.5 |

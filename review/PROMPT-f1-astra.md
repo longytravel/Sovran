@@ -1,0 +1,1 @@
+You reviewed DESIGN.md before. A senior reviewer's changes were applied (review/MERGE-LOG-f1.md). Check ONLY that the change broke none of your earlier points. "Verdict: HAPPY" or "Verdict: NOT HAPPY" plus exact replacement text, at most 200 words. Files: BRIEF.md, DESIGN.md.

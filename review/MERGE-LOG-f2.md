@@ -1,0 +1,3 @@
+| # | Reviewer | Blocker | Where applied |
+|---|---|---|---|
+| 1 | FABLE | The real-fill match cannot reach the 98% must as 8.3 is written. The daily backtest re-warms each day and drops overnight trades. It also sizes from a simulated account, while the robot reads the broker account shared by all ideas. | 8.3: FABLE's replacement text, so there is one continuous backtest per deployed idea, it starts from the robot's warm-up bars, and its input 10 comes from the robot's recorded account frames. Chapter 3, input 10: FABLE's replacement text. Made consistent in 5.4 (robot data) and Chapter 9: the daily shipment now names the deployment warm-up bars and account frames that the match backtest reads. |

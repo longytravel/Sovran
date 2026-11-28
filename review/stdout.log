@@ -1,0 +1,75 @@
+2026-11-28 18:12:20 === run start  budget $40 spent $0.00
+2026-11-28 18:12:21 write claude-opus-5-5 input tokens 17119 worst case $2.63 spent so far $0.00
+2026-11-28 18:26:58 write part 1 served by claude-opus-5-5 stop end_turn in 17119 out 84780 cost $1.76 total $1.76
+2026-11-28 18:26:58 self-check claude-opus-5-5 input tokens 43859 worst case $2.74 spent so far $1.76
+2026-11-28 18:35:10 self-check part 1 served by claude-opus-5-5 stop end_turn in 43859 out 63697 cost $1.45 total $3.21
+2026-11-28 18:35:10 reviews r1 attempt 1 running: ASTRA, NEON
+2026-11-28 18:46:20    ASTRA r1 -> NOT HAPPY
+2026-11-28 18:46:20    NEON r1 -> NOT HAPPY
+2026-11-28 18:46:20 merge-r1 claude-opus-5-5 input tokens 49267 worst case $2.76 spent so far $3.21
+2026-11-28 18:55:07 merge-r1 part 1 served by claude-opus-5-5 stop end_turn in 49267 out 68135 cost $1.56 total $4.77
+2026-11-28 18:55:07 reviews c2 attempt 1 running: ASTRA, NEON
+2026-11-28 18:57:40    ASTRA c2 -> NOT HAPPY
+2026-11-28 18:57:40    NEON c2 -> HAPPY
+2026-11-28 18:57:40 merge-r2 claude-opus-5-5 input tokens 50075 worst case $2.76 spent so far $4.77
+2026-11-28 19:02:06 merge-r2 part 1 served by claude-opus-5-5 stop end_turn in 50075 out 39796 cost $1.00 total $5.77
+2026-11-28 19:02:06 reviews c3 attempt 1 running: ASTRA
+2026-11-28 19:02:40    ASTRA c3 -> NOT HAPPY
+2026-11-28 19:02:40 merge-r3 claude-opus-5-5 input tokens 50460 worst case $2.76 spent so far $5.77
+2026-11-28 19:06:18 merge-r3 part 1 served by claude-opus-5-5 stop end_turn in 50460 out 33692 cost $0.88 total $6.65
+2026-11-28 19:06:18 reviews c4 attempt 1 running: ASTRA
+2026-11-28 19:06:53    ASTRA c4 -> NOT HAPPY
+2026-11-28 19:06:53 Astra/Neon final: {'ASTRA': 'NOT HAPPY', 'NEON': 'HAPPY'}
+2026-11-28 19:06:53 fable-overview-1 claude-fable-5-2 input tokens 59127 worst case $1.75 spent so far $6.65
+2026-11-28 19:11:45 fable-overview-1 part 1 served by claude-fable-5-2 stop end_turn in 59127 out 28246 cost $1.60 total $8.25
+2026-11-28 19:11:45 Fable overview 1 -> NOT HAPPY
+2026-11-28 19:11:45 merge-f1 claude-opus-5-5 input tokens 52286 worst case $2.77 spent so far $8.25
+2026-11-28 19:15:23 merge-f1 part 1 served by claude-opus-5-5 stop end_turn in 52286 out 33664 cost $0.88 total $9.13
+2026-11-28 19:15:23 reviews f1 attempt 1 running: ASTRA, NEON
+2026-11-28 19:17:26    ASTRA f1 -> HAPPY
+2026-11-28 19:17:26    NEON f1 -> HAPPY
+2026-11-28 19:17:26 Astra/Neon after Fable round 1 {'ASTRA': 'HAPPY', 'NEON': 'HAPPY'}
+2026-11-28 19:17:26 fable-overview-2 claude-fable-5-2 input tokens 62126 worst case $1.78 spent so far $9.13
+2026-11-28 19:21:52 fable-overview-2 part 1 served by claude-fable-5-2 stop end_turn in 62126 out 25746 cost $1.53 total $10.66
+2026-11-28 19:21:52 Fable overview 2 -> NOT HAPPY
+2026-11-28 19:21:53 merge-f2 claude-opus-5-5 input tokens 52249 worst case $2.77 spent so far $10.66
+2026-11-28 19:25:34 merge-f2 part 1 served by claude-opus-5-5 stop end_turn in 52249 out 34695 cost $0.90 total $11.56
+2026-11-28 19:25:34 reviews f2 attempt 1 running: ASTRA, NEON
+2026-11-28 19:28:28    ASTRA f2 -> HAPPY
+2026-11-28 19:28:28    NEON f2 -> HAPPY
+2026-11-28 19:28:28 Astra/Neon after Fable round 2 {'ASTRA': 'HAPPY', 'NEON': 'HAPPY'}
+2026-11-28 19:28:28 fable-overview-3 claude-fable-5-2 input tokens 65161 worst case $1.80 spent so far $11.56
+2026-11-28 19:34:10 fable-overview-3 part 1 served by claude-fable-5-2 stop max_tokens in 65161 out 32000 cost $1.80 total $13.36
+2026-11-28 19:34:23 fable-overview-3 part 2 served by claude-fable-5-2 stop end_turn in 66826 out 997 cost $0.57 total $13.94
+2026-11-28 19:34:23 Fable overview 3 -> HAPPY
+2026-11-28 19:34:23 final claude-fable-5-2 input tokens 52136 worst case $1.06 spent so far $13.94
+2026-11-28 19:35:02 final part 1 served by claude-fable-5-2 stop end_turn in 52136 out 4240 cost $0.59 total $14.52
+warning: in the working copy of 'review/ASTRA-c2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c2.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c3.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c3.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c4.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c4.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-f1.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-f2.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-r1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-r1.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-c2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-f1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-f2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-r1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/stdout.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c2.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c3.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c3.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c4.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-c4.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-f1.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-f2.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-r1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/ASTRA-r1.md.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-c2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-f1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-f2.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/NEON-r1.md', LF will be replaced by CRLF the next time Git touches it
