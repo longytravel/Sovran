@@ -1,0 +1,1 @@
+You reviewed the chooser decision before and listed blockers. They have been applied (see review/MERGE-LOG-research-2.md). Check ONLY your own blockers, plus any contradiction the edit created. At most 250 words: "Verdict: HAPPY" or "Verdict: NOT HAPPY"; each blocker fixed yes or no; exact remaining text if NOT HAPPY. Files: BRIEF.md, DESIGN.md, research/check-*.md.

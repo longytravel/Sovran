@@ -1,0 +1,4 @@
+Judge the CHOOSER DECISION in DESIGN.md (the learning chapter, the Phase 1 build plan) and the decision table in review/CHOOSER-DECISION.md, against BRIEF.md and the research in research/CHOOSER-OPTIONS.md and research/check-*.md. At most 600 words:
+1. "Verdict: HAPPY" or "Verdict: NOT HAPPY".
+2. Block ONLY on: a choice resting on a claim the fact-checks mark NOT SUPPORTED or that is absent from them; an unsettled choice with no pre-registered head-to-head test and winner rule; a chooser whose cost or memory per pick grows with history; a broken fixed rule or target.
+3. For each blocker, the exact replacement text.

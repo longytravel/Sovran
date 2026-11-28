@@ -1,36 +1,56 @@
-Ready to build: all three reviewers are happy and no "must" target has been shown out of reach, though every number below is a prediction until the first build step measures it.
+```markdown
+**Not ready:** two gaps must be fixed on paper first — the test that picks the chooser could fail every candidate for the wrong reasons, and one piece of bookkeeping has no memory or disk budget.
+
+Both need only edits to the plan. Nothing is built or measured yet.
 
 ## The design in five sentences
 
-Everything is written in one language, Rust, plus one small MetaTrader script that only passes messages and makes no trading decisions. Each part is written once, and that same copy runs in the backtester, the search and the robot, so anything backtested can trade live. Speed stays flat because a round only runs its 1,000 backtests and never re-reads or replays old results. Memory stays flat because all of it is set aside at the start, and disk stays small because each backtest keeps only a summary of under 1 KB, with trade lists rebuilt on demand. Learning sends nearly half of all tests to the neighbours of the best results so far, never repeats a test, and keeps one test in ten random so new ideas keep turning up.
+1. Everything is written in one language, Rust, plus a small MetaTrader script (MQL5) that only carries messages to and from the robot.
+2. Each trading building block is written once, and the same compiled copy runs the backtester, the search and the demo robot.
+3. Speed stays flat because every round does a fixed amount of work and never re-reads history.
+4. Memory stays flat because everything gets its full size at the start, and disk stays small because each test keeps a one-kilobyte summary.
+5. Learning keeps a small fixed record per idea, never repeats a test, and makes the same picks after a kill or restart.
+
+## The chooser, version 2
+
+It picks which idea to test, then which settings (mostly near that idea's best results, one test in ten random); the open choice among 16 variants is decided by a head-to-head fixed in advance, on made-up test scores, at build step 1.5a, before any real run.
 
 ## The four numbers
 
 | Number | Must | Stretch | Predicted |
 |---|---|---|---|
-| Seconds a round | Under 120 | Under 30 | 15 normal, 19 after a restart (predicted). |
-| Memory | Under 6 GB; growth at most 50 MB per 1,000 rounds | Under 3 GB; no growth | 3.1 GB peak at full scale, 3.8 GB by a reviewer's count; growth under 2 MB per 1,000 rounds (predicted). Must met, stretch just missed. |
-| Disk | Under 5 MB a round; never over 200 GB | Under 1 MB a round | 1.0 MB a round, 57 GB at 50 million results (predicted). A reviewer expects nearer 1.4 MB and 78 GB. Must met, stretch doubtful. |
-| Learning | 4 of 5 test runs reach best ≥ 1.80 with 2 ideas ≥ 1.5, and beat random picking | The same within 50,000 tests | Must met on 4–5 of 5 runs (predicted). Stretch not promised. |
+| Time per round | under 120 s | under 30 s | 15 s; 19 s after a restart (predicted) |
+| Peak memory | under 6 GB | under 3 GB | 3.07 GB at full size; 1.6 GB on the first workload (predicted) |
+| Disk | under 5 MB a round; 200 GB total | under 1 MB; 60 GB | 0.996 MB a round; 57 GB at 50 million results (predicted) |
+| Learning | 4 of 5 runs hit the target and beat random picking | the same within 50,000 tests | 4–5 of 5 runs; stretch about 3 of 5, not promised (predicted) |
+
+With the budget fix, disk would likely be about 1.02 MB a round (reviewer's estimate), missing its stretch.
 
 ## Three biggest risks
 
-1. **Learning has no margin.** The better old chooser cleared 1.80 on only one run of two. Even a chooser that clears it 8 times in 10 fails the five-run exam about one time in four.
-2. **Speed uses up room fast.** At the predicted speed, today's 847 ideas are used up in under a day and 50 million results arrive in about 9 days. Data starts leaving the main machine in about a month. The reviewer's fix is that you choose a remedy before the long run starts.
-3. **Robot match on real demo fills.** It is predicted at 99.3%. It falls to 97.6%, under the 98% must, if the old misses came from how prices move inside a bar. A recorded demo day settles this before the 30-day run.
+1. **Learning has no margin.** A reviewer found the prediction overstated: start-up tests take about 42% of the benchmark run, and the best old chooser hit the target on one run of two.
+2. **The chooser test may pick badly or not at all.** If no variant passes, building stops at step 1.5a, and two written versions of its deciding rule disagree.
+3. **Demo match.** Predicted 99.3%, but 97.6% (under the 98% must) if old misses came from price moves inside a bar.
 
-## First three build steps
+## First three build steps, after the fixes
 
-1. Measure the real cost of one backtest (light, one-minute, heavy) and of a full round. Nothing else is built first.
-2. Build the result store and prove disk per round.
-3. Build restart, and prove a restart round takes about 19 seconds with the same picks after random kills.
+1. Build the smallest engine and measure one backtest and one round against the predictions; every speed figure rests on this.
+2. Build the result store and measure disk per round.
+3. Build save-and-restart; measure restart time and confirm identical picks after random kills.
 
-## Reviewers and spend
+## Reviewer verdicts
 
-- **Astra:** Happy (was Not happy before the last round).
-- **Neon:** Happy.
-- **Fable:** Happy, no blockers. Its findings are parked against the build steps, and two small agreed wording fixes are still to be applied.
+- Design review: Astra HAPPY, Neon HAPPY.
+- Research round: Astra NOT HAPPY, Neon NOT HAPPY.
+- Fable: NOT HAPPY, for the two gaps above.
 
-Total API spend: $13.94.
+**Total API spend so far: $21.50.**
+```
 
-(Total API spend: $14.52)
+Three things to know about this draft:
+
+- **Verdict:** I wrote "Not ready" because Fable's two blockers are open and three of the five verdicts are NOT HAPPY.
+- **Research round:** I only had Astra's and Neon's verdicts, not their reasons, so the file lists them without explanation.
+- **Disk figure:** the 1.02 MB a round is Fable's own estimate, not the design team's.
+
+(Total API spend on the design: $22.28)

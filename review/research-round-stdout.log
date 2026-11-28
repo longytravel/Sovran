@@ -1,0 +1,22 @@
+2026-11-28 19:50:39 === research round start  stage cap $15, spent before $14.52
+2026-11-28 19:50:39 decide claude-opus-5-5 input tokens 109803 worst case $3.00 spent so far $14.52
+2026-11-28 20:01:54 decide part 1 served by claude-opus-5-5 stop end_turn in 109803 out 85551 cost $2.15 total $16.67
+2026-11-28 20:01:54 reviews research attempt 1 running: ASTRA, NEON
+2026-11-28 20:13:33    ASTRA research -> NOT HAPPY
+2026-11-28 20:13:33    NEON research -> NOT HAPPY
+2026-11-28 20:13:34 merge-research-1 claude-opus-5-5 input tokens 60749 worst case $2.80 spent so far $16.67
+2026-11-28 20:21:04 merge-research-1 part 1 served by claude-opus-5-5 stop end_turn in 60749 out 63053 cost $1.50 total $18.18
+2026-11-28 20:21:04 reviews research-c1 attempt 1 running: ASTRA, NEON
+2026-11-28 20:27:00    ASTRA research-c1 -> NOT HAPPY
+2026-11-28 20:27:00    NEON research-c1 -> NOT HAPPY
+2026-11-28 20:27:01 merge-research-2 claude-opus-5-5 input tokens 61109 worst case $2.80 spent so far $18.18
+2026-11-28 20:32:38 merge-research-2 part 1 served by claude-opus-5-5 stop end_turn in 61109 out 49969 cost $1.24 total $19.42
+2026-11-28 20:32:38 reviews research-c2 attempt 1 running: ASTRA, NEON
+2026-11-28 20:35:09    ASTRA research-c2 -> NOT HAPPY
+2026-11-28 20:35:09    NEON research-c2 -> NOT HAPPY
+2026-11-28 20:35:09 research round Astra/Neon: {'ASTRA': 'NOT HAPPY', 'NEON': 'NOT HAPPY'}
+2026-11-28 20:35:10 fable-research claude-fable-5-2 input tokens 119428 worst case $2.24 spent so far $19.42
+2026-11-28 20:39:55 fable-research part 1 served by claude-fable-5-2 stop end_turn in 119428 out 28080 cost $2.08 total $21.50
+2026-11-28 20:39:55 Fable on research round -> NOT HAPPY
+2026-11-28 20:39:55 final-v2 claude-fable-5-2 input tokens 45042 worst case $1.00 spent so far $21.50
+2026-11-28 20:41:29 final-v2 part 1 served by claude-fable-5-2 stop end_turn in 45042 out 10386 cost $0.78 total $22.28

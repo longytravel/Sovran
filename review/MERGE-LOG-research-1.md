@@ -1,0 +1,12 @@
+| # | Reviewer | Blocker | Where applied |
+|---|---|---|---|
+| 1 | ASTRA 1 | The winner rule fails when only P passes. Untested combinations were judged on 10 seeds. G mixed the allocator with the floor. Replaced by a full factorial of 4 idea rules × 2 searchers × 2 floors, plus R. Floors are compared with allocator and searcher held fixed. Holm is applied across all 16 comparisons. | §0.6, §0.8, Ch. 4, §7.1 (Open, challengers, Level 1b), §7.5, §7.6 (Why, seeds, configurations, statistical test, pass line, decision rule, predictions), §11.1, Ch. 12, step 1.5a, Ch. 14 |
+| 2 | ASTRA 2 | Pass line 4 does not prove the stall target. Replaced with the "planted idea counted once" proof. | §11.1 Keeps finding; step 1.5b |
+| 3 | ASTRA 3 | The search for unused settings was not bounded, and a small grid cannot supply 50 introductions. Added: introductions capped at the grid size, exhausted ideas excluded, and a free-rank radix index used after eight rejected proposals. Its cost is charged to the cost runs. | §7.1 (Level 1, unused-setting rule, P repeats), §7.3, §7.6 (seeds, configurations, measure 5), §0.4, Ch. 4, §11.1, step 1.5a |
+| 4 | ASTRA 4 | The surrogate exclusions and the rank-weighting rationale were overstated. Restated with sources; BOHB parked. | §7.1 Decided; §7.7; Appendix B |
+| 5 | ASTRA 5 | P could lose the new rule's elites on a switch. Each warm rule now keeps its own elites and exact study state. A cold switch replays through the same rebuild boundaries and is verified before activation. All of this is charged to memory. | §7.1 P block; §0.4; §7.6 predictions; §11.1 |
+| 6 | ASTRA 6 | T could produce invalid weights. Added: clamp draws to [0,1], eligible ideas only, uniform draw when weights sum to zero, shorter epoch when the cap binds. | §7.1 Level 1 |
+| 7 | NEON 1 | Unsupported exclusions. Only GPSampler and BoTorchSampler are excluded by name; HEBO is unmeasured; BOHB is parked (merged with #4). | §7.1 Decided; §7.7 new row; Appendix B |
+| 8 | NEON 2 | Broken winner rule (merged with #1). A sole passer, a P-only result included, is frozen. Every configuration runs cost runs 1–3. The 10% cost band and the T, U, G, C order are kept. No untested combination is ever frozen. | §7.6 decision rule |
+| 9 | NEON 3 | No chooser swap after the freeze on real seeds. | Ch. 12 risks 2 and 4; step 1.6 |
+| 10 | NEON 4 | P's window lost rules on a switch. Now a shared 224-test ring with the 4 warm scores, per-rule elites, and the rebuild path for warm and cold switches (merged with #5). | §0.4; §7.1; §7.6; §11.1 |

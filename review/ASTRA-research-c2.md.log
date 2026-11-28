@@ -1,0 +1,651 @@
+Reading additional input from stdin...
+OpenAI Codex v0.166.0
+--------
+workdir: C:\Users\User\Projects\Sovran
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a223dc-2046-7912-b2ee-57e0e597123c
+--------
+user
+You are ASTRA. Read review/PROMPT-research-c2-astra.md and follow it exactly. Write your answer ONLY to review/ASTRA-research-c2.md. No other file changes, no commits.
+codex
+I’ll read the prompt and write the response to `review/ASTRA-research-c2.md`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short --untracked-files=normal' in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'review/PROMPT-research-c2-astra.md'" in C:\Users\User\Projects\Sovran
+ exited 1 in 61ms:
+ succeeded in 46ms:
+ M DESIGN.md
+ M review/run.log
+ M review/spend.json
+MM review/stdout.log
+?? review/ASTRA-research-c1.md
+?? review/ASTRA-research-c1.md.log
+?? review/ASTRA-research-c2.md.log
+?? review/ASTRA-research.md
+?? review/ASTRA-research.md.log
+?? review/CHOOSER-DECISION.md
+?? review/DESIGN-before-research-1.md
+?? review/DESIGN-before-research-2.md
+?? review/DESIGN-before-research.md
+?? review/FINAL-v1.md
+?? review/MERGE-LOG-research-1.md
+?? review/MERGE-LOG-research-2.md
+?? review/NEON-research-c1.md
+?? review/NEON-research-c1.md.err
+?? review/NEON-research-c2.md
+?? review/NEON-research-c2.md.err
+?? review/NEON-research.md
+?? review/NEON-research.md.err
+?? review/PROMPT-research-astra.md
+?? review/PROMPT-research-c1-astra.md
+?? review/PROMPT-research-c2-astra.md
+?? review/research-round-stdout.log
+
+ succeeded in 46ms:
+You reviewed the chooser decision before and listed blockers. They have been applied (see review/MERGE-LOG-research-2.md). Check ONLY your own blockers, plus any contradiction the edit created. At most 250 words: "Verdict: HAPPY" or "Verdict: NOT HAPPY"; each blocker fixed yes or no; exact remaining text if NOT HAPPY. Files: BRIEF.md, DESIGN.md, research/check-*.md.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw review/ASTRA-research-c1.md' in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw review/MERGE-LOG-research-2.md' in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files research -g 'check-*.md'" in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git diff --no-index -- review/DESIGN-before-research-2.md DESIGN.md' in C:\Users\User\Projects\Sovran
+ succeeded in 61ms:
+| # | Reviewer | Blocker | Where applied |
+|---|---|---|---|
+| 1 | ASTRA | Winner rule: tied leaders were ambiguous, and the 10% cost band could pick a slower winner | Â§7.6 decision rule steps 2â€“3, replaced with the reviewer's text. The tie order matches NEON's requested order: T, U, G, C; card before `parzen`; 10% before 0% |
+| 2 | ASTRA | Unused settings: cost was timed as CPU only, not as elapsed time per issued pick | Â§7.6 measure 5; Â§7.1 "Unused settings" cost bullet; Ch. 4 "Choose 1,000 settings" row |
+| 3 | ASTRA | Allocation: a shorter epoch cannot meet a 5% cap when only one idea is eligible | Â§7.1 Epochs, Level 1 "Filling the slots" and idea-layer challengers; Â§7.6 shared settings. All now use a 12-pick cap per nominal 250-slot epoch, with the round carried across extra epochs |
+| 4 | ASTRA | Â§0.6 wording for cost and memory | Â§0.6: the chooser bullet now says "Apply Â§7.6 pass lines 6â€“7 for cost and memory." |
+| 5 | ASTRA | Â§7.5 wording for the 0% floor | Â§7.5 side panels, plus the matching "will not show" note |
+| 6 | NEON | Exclusions in `review/CHOOSER-DECISION.md` Rows 1 and 13 | That file was not supplied, so it could not be edited here. DESIGN.md Â§7.1, Â§7.7 and Appendix B already carry the requested content (Optuna and GP exclusions, HEBO unmeasured, Ax unsupported, BOHB parked). DESIGN.md is unchanged for this blocker |
+| 7 | NEON | `CHOOSER-DECISION.md` Rows 3â€“7 contradict Â§7.6â€“Â§7.7 | That file was not supplied, so it could not be edited here. DESIGN.md already matches the requested row text: G runs at both floors (Â§7.1); rank weighting is our heuristic (Â§7.7); the order is Qualify, then Leader, then Cost, with the tie order in Â§7.6 (blocker 1) |
+| 8 | NEON | `parzen` cold-switch steps clash, which breaks parity when N is not a multiple of 256 | Â§7.1 "Rule switches", cold-switch steps 1â€“3 replaced by the reviewer's two steps |
+
+
+ succeeded in 77ms:
+Verdict: NOT HAPPY
+
+1. Winner rule â€” **No.** Â§7.6 tests all 16 combinations. Tied learning leaders remain ambiguous, and the 10% cost band can select a slower winner. Replace steps 2â€“3 with â€œChoose the highest-median passer as leader, breaking median ties by the precommitted order. Retain the leader and any passer within 5% of it or indistinguishable from it by the specified paired test. Freeze the retained configuration with the lowest median deep p99 across cost seeds 1â€“3. Break exact cost ties by T, U, G, C, then card before parzen, then 10% before 0%.â€
+2. Stall target â€” **Yes.** Step 1.5b counts each planted idea once.
+3. Unused settings â€” **No.** Â§7.6 bounds proposals but times CPU work alone. Replace â€œchooser CPU per testâ€ with â€œelapsed chooser time per issued pick, including index updates and cold I/O waits.â€
+4. Evidence claims â€” **Yes.** Â§7.7 qualifies the exclusions and identifies rank weighting as a heuristic.
+5. Rule switches â€” **Yes.** Â§7.1 preserves per-rule elites and verifies replay before activation.
+6. Allocation â€” **No.** Shortening an epoch cannot satisfy a 5% share cap with one eligible idea. Specify â€œCap each idea at 12 picks per nominal 250-slot epoch. Carry the round across additional epochs until 1,000 picks are issued or all grids are exhausted.â€
+
+In Â§0.6 use â€œApply Â§7.6 pass lines 6â€“7 for cost and memory.â€ In Â§7.5 use â€œAt 0% floor, omit the exploration panel. Steered and introductory tests can both score low.â€
+
+
+ succeeded in 160ms:
+research\check-trading-tools.md
+research\check-scaling-evidence.md
+research\check-quality-diversity.md
+research\check-bandits.md
+research\check-optimisers.md
+
+ exited 1 in 257ms:
+diff --git a/review/DESIGN-before-research-2.md b/DESIGN.md
+index 3117bf7..5380ad6 100644
+--- a/review/DESIGN-before-research-2.md
++++ b/DESIGN.md
+@@ -120,7 +120,7 @@ Nothing needs to move off the machine at either size.
+     - the card against the off-the-shelf `parzen` preset;
+     - whether the 10% exploration floor is needed.
+   - A head-to-head on made-up landscapes settles them in step 1.5a, before the chooser is frozen. It tests every combination (7.6).
+-  - Any configuration whose cost per pick or memory grows from 10⁴ to 10⁷ tests is disqualified.
++  - Apply §7.6 pass lines 6–7 for cost and memory.
+ - **Bounded state.** All of it is fixed-size per idea.
+ - **No exact repeats.** The preallocated filter makes them impossible. Each positive is confirmed in the exact on-disk index.
+ - **Near-copies avoided.** Copies are judged on behaviour (trade overlap), not on settings.
+@@ -288,7 +288,7 @@ Every activity in a round, with its cost:
+ 
+ | Activity | Cost per round | Depends on history? |
+ |---|---|---|
+-| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's cost per pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates, disk and cold reads, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
++| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
+ | Repeat check | 1,000 filter lookups ≈ 0.1 ms. Each positive is confirmed in the open runs or in one index partition of at most 1 MB | No: the filter is fixed, and partitions are split at 1 MB |
+ | Run 1,000 backtests | Chapter 0 | No: only the practice window, which is fixed |
+ | Update the chooser | 1,000 × O(1) updates of the idea's state | No |
+@@ -578,7 +578,7 @@ The **luck ledger** is an append-only file with a hash chain. It records:
+ - **Provisional chooser:** discounted Thompson sampling plus the fixed card, with the 10% floor (configuration T–card–10%, below). Every prediction in Chapter 11 is for it.
+ 
+ **Epochs.**
+-- Work is issued in epochs of 250 tests. An epoch may be shorter when the 5% cap prevents filling it (Level 1).
++- Work is issued in nominal epochs of 250 slots. Each idea is capped at 12 picks per nominal 250-slot epoch (Level 1). When the cap prevents filling an epoch, the epoch issues fewer picks, and the round carries across additional epochs until 1,000 picks are issued or all grids are exhausted.
+ - Picks for epoch e+2 are computed when epoch e−1 is complete, from all committed results up to e−1.
+ - Random numbers come from a counter-based generator keyed by (life seed, epoch, slot, purpose).
+ - **Picks are therefore a pure function of seed and committed results**, whatever the timing.
+@@ -593,15 +593,15 @@ The **luck ledger** is an append-only file with a hash chain. It records:
+   - Clamp each draw to [0,1], then multiply it by the idea's estimated chance of beating the current global top-100 line.
+   - **One draw per idea per epoch, not per pick.** Drawing per pick would cost 10,000 draws a pick at 10,000 ideas. Drawing per epoch costs about 1 ms for 250 picks.
+ - **Filling the slots.**
+-  - Slots go to eligible ideas with remaining capacity, in proportion to these values, with at most 5% of an epoch on one idea.
++  - Slots go to eligible ideas with remaining capacity, in proportion to these values, with each idea capped at 12 picks per nominal 250-slot epoch.
+   - When their weights sum to zero, the draw is uniform among them.
+-  - If the 5% cap prevents filling the epoch, a shorter epoch is issued.
++  - If the cap prevents filling the epoch, the epoch issues fewer picks, and the round carries across additional epochs until 1,000 picks are issued or all grids are exhausted.
+ - **New and exhausted ideas.**
+   - New ideas start with a mildly optimistic prior.
+   - Each new idea has introductory tests reserved, up to the lesser of 50 and its legal grid size.
+   - Exhausted ideas (no free legal settings left) are excluded.
+ 
+-**Idea-layer challengers.** These use the same per-idea state, the same 5% cap, the same fade, the same introductory reservation and the same unused-setting rule. Section 7.6 picks one.
++**Idea-layer challengers.** These use the same per-idea state, the same 12-pick cap per nominal epoch, the same fade, the same introductory reservation and the same unused-setting rule. Section 7.6 picks one.
+ - **U, TS-UCB.** As specified in the TS-UCB paper (arXiv 2006.06372): Thompson draws plus an optimism term for under-tested ideas. It is computed from the same discounted statistics, with draws taken once per epoch. Its sample count is fixed in the pre-registration.
+ - **G, greedy.** Ideas are weighted by their discounted posterior mean times the top-100 chance, with no random draw. Like every idea rule, it is run both with and without the 10% floor (7.6).
+ - **C, uniform.** Ideas are drawn uniformly. This is a reference that shows whether the idea layer adds anything.
+@@ -624,7 +624,7 @@ The **luck ledger** is an append-only file with a hash chain. It records:
+   - The rank is resolved using free counts in a fixed-key-width disk radix index.
+   - Outstanding picks are reserved atomically.
+ - **Bounds.** Traversal is bounded by key width. Resident pages are bounded by a fixed cache (0.4).
+-- **Cost.** Index updates, disk reads and cold reads are charged to the cost runs (7.6), nearly exhausted grids included.
++- **Cost.** Index updates and cold I/O waits are charged to the elapsed chooser time per issued pick in the cost runs (7.6), nearly exhausted grids included.
+ 
+ **Within-idea challenger P: the `parzen` performance preset, windowed.**
+ - **Setup.** Each idea gets its own `parzen` study over its grid settings. The preset supports integer, categorical and conditional settings.
+@@ -643,9 +643,8 @@ The **luck ledger** is an append-only file with a hash chain. It records:
+ - **Rule switches.**
+   - A warm switch activates that rule's maintained study, built from its own 32 elites plus the ring in serial order.
+   - A cold switch, whether summary-computable (custom rules included) or replay-based, works through 6.4 item 4 or item 6, with zero summary re-runs:
+-    1. Stored summaries are replayed in serial order through the same rebuild boundaries, with the new rule.
+-    2. The new rule's 32 elites are rebuilt, and the ring is scored under the new rule.
+-    3. The studies are rebuilt in serial order before the commit.
++    1. For each idea, scan its rows from its first test to its last test N, in serial order, under the new rule. This updates the new rule's 32 elites and the 224-test ring as the scan goes.
++    2. Take the last rebuild boundary B, which is N rounded down to a multiple of 256. Build the study from the elites and ring as they stood at B, using an empty study if B is 0. The study is seeded by (life seed, idea, B ÷ 256). Then tell it tests B+1 to N in serial order, before the commit.
+   - Before activation, the next picks are verified against an independent replay.
+ 
+ **Why this tests near good results (provisional card).**
+@@ -694,7 +693,7 @@ The new ideas are appended to the preallocated idea slots as a journal event. Th
+ - lines: best so far, and the 90th and 99th percentile per 10-round bin;
+ - a second axis with the share of good results per bin.
+ 
+-**Two side panels:** steered tests only, and exploration tests only. If a 0%-floor configuration is frozen (7.6), there is no exploration panel, and the low dots come only from introductory tests.
++**Two side panels:** steered tests only, and exploration tests only. At 0% floor, omit the exploration panel. Steered and introductory tests can both score low.
+ 
+ **It will show:**
+ - the green cloud rising and thickening to the right;
+@@ -702,7 +701,7 @@ The new ideas are appended to the preallocated idea slots as a journal event. Th
+ - the share of good results rising in the steered panel.
+ 
+ **It will not show:**
+-- **A tight band at the top**, as a genetic optimiser gives. There are no repeats, and the 10% exploration floor keeps low dots at every depth on purpose.
++- **A tight band at the top**, as a genetic optimiser gives. There are no repeats. With a 10% floor, the exploration tests keep low dots at every depth on purpose. At 0% floor, steered and introductory tests can both score low.
+ - **Endless rise in a finite catalogue.** In a finite world, the upper lines flatten when good neighbourhoods are used up, and rise again when new parts join. That is honest behaviour, not a failure.
+ 
+ ### 7.6 Choosing the chooser: the pre-registered head-to-head (step 1.5a)
+@@ -755,7 +754,7 @@ So the test decides, before the chooser is frozen.
+ | Exploration floor | 10% (provisional); 0% |
+ 
+ - **How many.** That gives 16 configurations.
+-- **What they share:** the epochs, pick lag, fade, 5% cap, introductory reservation, unused-setting rule, repeat filter, near-copy rule and elites.
++- **What they share:** the epochs, pick lag, fade, 12-pick cap per nominal epoch, introductory reservation, unused-setting rule, repeat filter, near-copy rule and elites.
+ - **R, matched random:**
+   - the same per-epoch budget;
+   - uniform over the ideas present, late ideas included from round 5,000;
+@@ -767,9 +766,9 @@ So the test decides, before the chooser is frozen.
+ 2. **Planted answers found, per 500-round block:** the cumulative share, and the new finds in that block. These are reported separately for the 100 original and the 10 late answers.
+ 3. **Unique good results per test,** per block.
+ 4. **Copies:** exact repeats, and the near-copy share of good results.
+-5. **Cost per pick** (cost runs): chooser CPU per test.
++5. **Cost per pick** (cost runs): elapsed chooser time per issued pick, including index updates and cold I/O waits.
+    - It covers the idea draw, the within-idea proposals, the repeat check, the state update and P's rebuilds.
+-   - It also covers the unused-setting rule's index updates, disk reads and cold reads, nearly exhausted grids included.
++   - It also covers the unused-setting rule's index updates and cold I/O waits, nearly exhausted grids included.
+    - It is reported as the median and 99th percentile over the epochs ending at 10⁴, 10⁶ and 10⁷ tests.
+ 6. **Memory** (cost runs): the chooser's private memory, filter included and clean file cache excluded, at 10⁴, 10⁶ and 10⁷ tests.
+ 7. **Restart** (cost runs):
+@@ -803,12 +802,11 @@ So the test decides, before the chooser is frozen.
+    - If none qualify, stop: nothing is frozen, and Phase 1 stops at step 1.5a.
+    - The owner gets the tables and a yes/no decision. No real-seed run starts on an unproven chooser.
+ 2. **Leader.**
+-   - Among the passers, identify the one with the highest median final planted share.
+-   - Retain the challengers within 5% of that leader, and those indistinguishable from it by the specified paired test (two-sided, p ≥ 0.05).
+-   - A sole passer is frozen, whatever idea rule, searcher and floor it uses. A `parzen`-only result is included.
++   - Choose the highest-median passer as leader, breaking median ties by the precommitted order (step 3).
++   - Retain the leader and any passer within 5% of it or indistinguishable from it by the specified paired test.
+ 3. **Cost.**
+-   - Freeze the retained configuration with the lowest median deep p99 cost per pick, at 10⁷ tests, across cost seeds 1–3.
+-   - If other retained configurations are within 10% of that cost, or exactly tied, the precommitted order decides among them: T, U, G, C, then card before `parzen`, then 10% before 0%.
++   - Freeze the retained configuration with the lowest median deep p99 cost per pick (at 10⁷ tests) across cost seeds 1–3.
++   - Break exact cost ties by T, U, G, C, then card before `parzen`, then 10% before 0%.
+ 4. **No untested combination.** Every configuration runs on all 30 learning seeds and all three cost seeds. Every freeze is therefore of a configuration that met all nine lines there, and no confirmation seeds are needed.
+ 5. **Freeze.**
+    - The frozen chooser's code hash and settings go into the life config in step 1.5b.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 -Raw review/ASTRA-research.md' in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'epoch|four batches|250 tests|p ≥|two.sided|paired test|planted share|cost band' DESIGN.md" in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'epoch|5% cap|chooser|planted|rule switch' BRIEF.md research/check-*.md" in C:\Users\User\Projects\Sovran
+ succeeded in 67ms:
+Verdict: NOT HAPPY
+
+1. **The winner rule can fail even when a chooser passes.** If P alone passes, §7.6 step 3 has no eligible idea layer. An untested combination also needs 27 successful seeds from ten. G changes both the allocator and the floor, so its comparison with T cannot settle the floor question. Replace the candidate list and selection steps 1–4, including their references in step 1.5a and the decision table, with:
+
+   “On the same 30 seeds, test all four idea rules with each within-idea searcher and each floor (0% and 10%), plus R. Compare floors with allocator and searcher held fixed. Apply Holm across all 16 comparisons with R. Only complete configurations passing all nine lines qualify. If none qualify, stop. Among passers, identify the highest median final planted share. Retain challengers within 5% of that leader or indistinguishable from it by the specified paired test. Freeze the retained configuration with the lowest median across cost seeds of its deep p99. Break exact ties by the precommitted order T, U, G, C, then card before parzen, then 10% before 0%.”
+
+2. **Finding another peak in a known idea cannot satisfy the brief’s stall target.** Replace the §11.1 claim equating pass line 4 with that target, and step 1.5b’s proof text, with:
+
+   “Report peak discoveries separately. On input 4’s fixed landscape, count each planted idea once, at its first qualifying discovery. Every 500-round block starting below 90% coverage must yield a new planted idea. Also report the 95% stretch.”
+
+3. **A bounded membership check does not bound the search for an unused setting.** With one free setting in a grid of N, uniform rejection takes N draws on average. A legal 5-by-5 grid also cannot supply 50 distinct introductory tests. Replace §7.1’s retry and introduction rules for all candidates with:
+
+   “Reserve introductions up to the lesser of 50 and the legal grid size. Exclude exhausted ideas. After eight rejected proposals, draw a uniform rank among free legal settings. Resolve it using free counts in a fixed-key-width disk radix index, reserving outstanding picks atomically. Bound traversal by key width and resident pages by a fixed cache. Charge index updates, disk and cold reads to the cost runs, including nearly exhausted grids.”
+
+4. **The evidence overstates two decisions.** Replace the decision table’s named surrogate exclusions and rank-weighting rationale with:
+
+   “Exclude Optuna’s checked history-dependent paths and any implementation that refits all observations. HEBO-specific scaling is unmeasured, the Ax-specific bound is unsupported, and BOHB’s per-pick growth is unsourced (optimisers 30, 38, 43; bandits 31). Park BOHB pending a validated cheap fidelity. Rank weighting is our card heuristic. The five-domain CMA-MAE comparison did not isolate parent weighting.”
+
+5. **P’s active-rule elites can omit the new rule’s historical winners.** Replace §7.1’s P switch sentence with:
+
+   “For warm rules maintain each rule’s own elites and exact windowed study state. For a cold switch, replay stored summaries in serial order through the same rebuild boundaries with the new rule. Verify the next picks against independent replay before activation and charge all warm states to the memory budget.”
+
+6. **T can produce invalid allocation weights.** A Gaussian draw can be negative, and all estimated top-100 exceedance probabilities can be zero. Replace §7.1’s proportional allocation sentence with:
+
+   “Clamp each draw to [0,1] before multiplying by its exceedance probability. Allocate among eligible ideas with remaining capacity. When their weights sum to zero, draw uniformly among them. If the 5% cap prevents filling the epoch, issue a shorter epoch.”
+
+
+ exited 1 in 42ms:
+rg: research/check-*.md: The filename, directory name, or volume label syntax is incorrect. (os error 123)
+BRIEF.md:16:- Switching between rules that use each backtest's kept summary re-ranks past results with no backtest re-run and loses no learning. Other rules may need re-runs. Each re-run is counted and reported separately from chooser repeats (rule 5).
+BRIEF.md:73:- **Made-up test scores:** scores planted by a test kit to check learning. They are not real results.
+BRIEF.md:152:- A learning test on a made-up landscape with planted answers exists. It beat matched random picking on the old code.
+BRIEF.md:194:   - The fixed made-up landscape with planted good ideas, for the section 6 stall test.
+BRIEF.md:196:   | Seed | Old running chooser: best / ideas ≥ 1.5 | Better old chooser (never switched on): best / ideas ≥ 1.5 |
+BRIEF.md:224:     - A rule that needs more may re-run backtests. Every necessary re-run is counted and reported, separately from chooser repeats.
+BRIEF.md:272:    - **Phase 1, core proof.** Build only what the search needs to run at real scale: the engine, the parts it runs, the chooser, what is kept, and restart. Parts are still written once (rule 1), so the robot can use them later. Phase 1 passes when one life shows speed, memory, learning and storage all under control together: the section 7 tests "First step", "Flat numbers", "Scale", "Learning" and "Kill at any moment".
+BRIEF.md:341:- **Better chooser never switched on.** On real backtests, a better chooser won two side-by-side runs at round 100 on different seeds:
+BRIEF.md:344:- **Inside one idea,** the old chooser found scores above 0 in 34.2% of tests, against 1.7% for random picks. This measured "above 0", not "good".
+BRIEF.md:408:| Learning benchmark: 5 fresh seeds, 847-idea world, practice years, old score rule, about 101,000 tests each | On 4 of 5 seeds: best ≥ 1.80 and at least 2 ideas ≥ 1.5; beats matched random picking on unique good results per test on every seed | The same within 50,000 tests | The better old chooser reached 1.891 and 1.795, with 2 ideas ≥ 1.5 each (section 3, input 4). |
+BRIEF.md:410:| Learning keeps finding (made-up landscape, practice years only) | New good ideas arrive in every 500-round block until 90% of the planted good ideas are found | Until 95% are found | The best score sat flat for about 460 rounds. The search never reads later-year scores. |
+BRIEF.md:412:| Scoring switch | For a rule computable from the kept summary: 50 million results re-ranked in under 10 minutes; zero backtests re-run; next picks follow the new rule; rankings and next picks verified against independent scoring. For any other rule: every necessary re-run is counted and reported, separately from chooser repeats. The trial history is preserved | Within one round's time and memory budget | Owner decision: switching must not lose learning. |
+BRIEF.md:484:| Switch at depth | For a rule computable from the kept summary, re-ranking needs no backtest re-run and meets its time limit. The next picks follow the new rule. Nothing learned is lost, and the trial history is preserved. For a rule needing observations that were not kept, every necessary re-run is counted and reported, separately from chooser repeats. | Switch between rules computable from the kept summary at a life holding 50 million results. Count backtests run during the switch: zero. Check rankings and next picks against an independent scoring of the same history. Switch to a rule needing observations that were not kept, and show its re-runs counted and reported apart from chooser repeats. |
+BRIEF.md:497:| No peeking | Later-year outcomes never reach the chooser. | Plant a later-year result. Show that the picks do not change. |
+BRIEF.md:555:   - How rules computable from the kept summary switch mid-life with zero re-runs. How any re-run another rule needs is counted and reported separately from chooser repeats, with the trial history preserved.
+BRIEF.md:559:   - How the chooser picks.
+BRIEF.md:563:   - How later-year looks are counted and kept away from the chooser.
+BRIEF.md:583:- Start fresh. Copy or assume nothing from the old system: not its structure, storage, chooser, language or robot.
+
+ succeeded in 129ms:
+137:| Pick lag (picks for one epoch use results up to two epochs back) | No idle workers, deterministic picks | Learning sees results 500 tests late (0.5% of a 101k benchmark) | Lag = 2 epochs of 250 |
+291:| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
+295:| Write results | 4 compressed blocks, about 1 MB, with one fsync per epoch | No: append only |
+305:- a full re-check after an interrupted round. There is no "round" state to re-check, because work is committed in 250-test epochs.
+308:- a switch to a scoring rule that is not warm (Chapter 6). This job pauses new epochs until it commits, so no old-rule pick is issued after the switch;
+312:**Flat with ideas.** The chooser's idea draw is linear in ideas. 10,000 ideas take about 1 ms an epoch, and 30,000 about 3 ms. Both are invisible in a 15 s round.
+509:   - Finish outstanding epochs and freeze the last committed serial.
+511:   - Picks up to the frozen serial used the old rule. The first epoch issued after the commit uses the new one.
+520:   - Activation is a pointer change (under 1 s), committed together with the ranking from the score columns. Then the first new epoch is issued.
+527:   - Commit the ranking and the chooser state together, then issue the first new epoch.
+528:   - No epoch is issued between the freeze and the commit. The round containing a cold switch therefore takes about 42 s on NVMe and about 92 s on SATA.
+580:**Epochs.**
+581:- Work is issued in nominal epochs of 250 slots. Each idea is capped at 12 picks per nominal 250-slot epoch (Level 1). When the cap prevents filling an epoch, the epoch issues fewer picks, and the round carries across additional epochs until 1,000 picks are issued or all grids are exhausted.
+582:- Picks for epoch e+2 are computed when epoch e−1 is complete, from all committed results up to e−1.
+583:- Random numbers come from a counter-based generator keyed by (life seed, epoch, slot, purpose).
+586:**Level 1: which idea (90% of each epoch).** The provisional rule is discounted Thompson sampling with Gaussian posteriors (the discounted-TS form).
+592:  - Once per epoch, draw one value for each idea from its Gaussian posterior on its chance of "good".
+594:  - **One draw per idea per epoch, not per pick.** Drawing per pick would cost 10,000 draws a pick at 10,000 ideas. Drawing per epoch costs about 1 ms for 250 picks.
+596:  - Slots go to eligible ideas with remaining capacity, in proportion to these values, with each idea capped at 12 picks per nominal 250-slot epoch.
+598:  - If the cap prevents filling the epoch, the epoch issues fewer picks, and the round carries across additional epochs until 1,000 picks are issued or all grids are exhausted.
+604:**Idea-layer challengers.** These use the same per-idea state, the same 12-pick cap per nominal epoch, the same fade, the same introductory reservation and the same unused-setting rule. Section 7.6 picks one.
+605:- **U, TS-UCB.** As specified in the TS-UCB paper (arXiv 2006.06372): Thompson draws plus an optimism term for under-tested ideas. It is computed from the same discounted statistics, with draws taken once per epoch. Its sample count is fixed in the pre-registration.
+609:**Level 1b: exploration floor (10% of each epoch; switched off only if a 0%-floor configuration is frozen).**
+664:  - A good result is a near-copy if one of the idea's 32 kept elites has estimated trade overlap ≥ 0.90 and a score within 0.05. The overlap comes from the elite's in-RAM 64-byte b-bit MinHash sketch, with zero disk reads.
+677:The new ideas are appended to the preallocated idea slots as a journal event. They take part in the next epoch's draw. Within minutes they get their introductory tests: up to 50, never more than the legal grid size.
+743:  - They run on the 12-core search server, using the real search core: filter, exact index, free-count index, epoch pipeline, snapshots and checkpoints.
+757:- **What they share:** the epochs, pick lag, fade, 12-pick cap per nominal epoch, introductory reservation, unused-setting rule, repeat filter, near-copy rule and elites.
+759:  - the same per-epoch budget;
+772:   - It is reported as the median and 99th percentile over the epochs ending at 10⁴, 10⁶ and 10⁷ tests.
+776:   - the picks after a kill at a random epoch, compared with an unkilled twin.
+784:- **Floors:** for each idea rule and searcher, 10% is compared against 0% with allocator and searcher held fixed. The test is a two-sided Wilcoxon signed-rank test, paired by seed, at level 0.05.
+785:- **Between configurations:** two-sided Wilcoxon signed-rank test, paired by seed, at level 0.05.
+789:1. Median final planted share at least 1.5 × R's median, with a Holm-corrected p below 0.01.
+806:   - Retain the leader and any passer within 5% of it or indistinguishable from it by the specified paired test.
+835:| Idea layer (T, U, G, C) | Ours, about 50–150 lines each | The only checked bandit crate, `trashpanda` v0.1.0, has Thompson sampling. But it has one version, about 2.1K SLoC and no benchmarks, and it does not show seeded determinism. Our per-epoch, counter-seeded draws need neither. |
+842:| Matched random baseline R | Ours | It must share our filter and epoch budget. |
+1008:| Result segments | Append-only blocks, one per epoch, each with a 128-bit checksum. Sealed segments are immutable | A torn tail block fails its checksum and is dropped. Its tests are in staging or are re-run |
+1009:| Epoch staging | Each completed test is appended, with a group fsync every 100 ms | Completed tests are kept; at most the 12 in-flight tests re-run |
+1013:| Luck ledger | Append-only, hash-chained | The torn tail is dropped, then rebuilt from committed epochs |
+1030:| Recompute in-flight epoch picks (deterministic) and spawn 12 workers | 0.1 s |
+1051:| Seconds a round | < 120 / < 30 s | **15 s normal, 19 s restart** (central 7.5 s). A round containing a cold rule switch: ≈ 42 s (NVMe) / ≈ 92 s (SATA) | 71 core-s ÷ 12 = 5.9 s, plus 1.5 s overhead = 7.5 s. The planning figure doubles the bar cost. A restart adds 1–4 s (10.2). Both met for normal and restart rounds. A cold-switch round meets the must but misses the stretch, because no epoch is issued during the rebuild (6.4) |
+1063:| Scoring switch | 50 M in < 10 min, 0 re-runs / within one round's budget | **Warm rule < 1 s after outstanding epochs finish. Cold rule ≈ 27 s (NVMe) / ≈ 77 s (SATA), with no new epoch issued meanwhile. 0 re-runs; 160 MB** | 41.1 GB ÷ 1.5 GB/s. Scoring 50 M rows × ~0.3 µs ÷ 11 cores ≈ 1.4 s. Chooser-state rebuild ≈ 5 s of CPU, overlapped with the read. Must met. Stretch met on NVMe (27 s, inside a 30 s round), missed on SATA |
+1074:| New part, in steps | 1 h; 1 h; < 1 week / 10 min; 10 min; < 24 h | **Searched in about 20–30 min; demo-ready in about 35–45 min; built-to-ready under 1 day** | Build for 2 targets plus all checks ≈ 15–25 min; worker roll 1–2 min; first tests within one epoch; robot takeover ≈ 5 min. The 10-minute stretch is not promised, and is argued with step-1 build timings |
+1124:| 1.3 | Epoch commit, snapshots, manifest, restart | **Restart round time** (19 s, with index partitions cold), and identical picks after random kills | Kill at any moment |
+1181:1. At 50 M rows, switch between a warm rule and a cold summary rule. Count backtests run during the switch: 0. Show that no epoch is issued between the freeze and the commit.
+1196:| Speed change (P1) | Continue a saved life on the old build and on the new build for N epochs; compare picks and rows bit for bit. A deliberately broken build (summation order changed) must fail | — | Deterministic picks; continuity test |
+1208:| Kill at any moment (P1) | Random kills of any or all processes: mid-epoch, mid-checkpoint, mid-fold, mid-scan; cut connections. Restart round < 120 s (predicted 19 s); picks equal to an unkilled twin | 1, 2 | Ch. 10 |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d=Get-Content DESIGN.md -Encoding utf8
+$d[608..652]
+$d[779..812]
+$d[283..306]
+$d[818..844]' in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '500-round block starting|each planted idea|1.5b|250 slots|4 epochs' DESIGN.md" in C:\Users\User\Projects\Sovran
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'HEBO|BOHB|rank.weight|CMA-MAE' research -g 'check-*.md'" in C:\Users\User\Projects\Sovran
+ succeeded in 140ms:
+**Level 1b: exploration floor (10% of each epoch; switched off only if a 0%-floor configuration is frozen).**
+- Each pick is a uniform random idea with uniform random untested settings.
+- This keeps every idea alive, and it is a continuous internal random baseline.
+
+**Level 2: which settings inside the chosen idea (provisional: the fixed card).**
+
+| Method | Share | What it does |
+|---|---|---|
+| Neighbour moves | 50% | Pick one of the idea's 32 elites, weighted by rank but not only the best. Move 1–2 settings by 1–2 grid steps. Step size grows in a setting where moves keep giving identical trades |
+| Density model | 35% | For each setting, compare a histogram of good results with a histogram of all results. Draw 24 candidates from the good one, and keep the one with the highest good-to-all ratio |
+| Random inside the idea | 15% | Uniform over untested settings |
+
+**Unused settings (all configurations).**
+- **Checking.** Every proposal method checks its proposal against the repeat filter (7.2). This covers neighbour moves, the density model, random picks, the floor and `parzen`.
+- **After eight rejected proposals,** a uniform rank is drawn among the free legal settings.
+  - The rank is resolved using free counts in a fixed-key-width disk radix index.
+  - Outstanding picks are reserved atomically.
+- **Bounds.** Traversal is bounded by key width. Resident pages are bounded by a fixed cache (0.4).
+- **Cost.** Index updates and cold I/O waits are charged to the elapsed chooser time per issued pick in the cost runs (7.6), nearly exhausted grids included.
+
+**Within-idea challenger P: the `parzen` performance preset, windowed.**
+- **Setup.** Each idea gets its own `parzen` study over its grid settings. The preset supports integer, categorical and conditional settings.
+- **Keeping memory flat.**
+  - The preset's estimator is bounded, but its raw trial log grows linearly.
+  - So each idea keeps a shared 224-test ring of its latest tests. Each entry holds 32 B of settings plus the scores of the 4 warm rules (the active rule plus 3), so the ring is about 11 KB.
+  - Each of those 4 rules keeps its own 32 elite settings and scores and its own exact windowed study state.
+  - Every 256 of the idea's tests, the active rule's study is rebuilt from its 32 elites plus the 224-test ring, told in serial order.
+  - Each warm rule's study is rebuilt at the same boundaries from that rule's own 32 elites plus the ring.
+  - This lives in the chooser state, at about 15 KB per idea plus the study states. All of it is charged to the memory budget (0.4).
+- **Determinism.**
+  - The seed comes from the counter-based generator, keyed by (life seed, idea, rebuild number).
+  - `parzen` is deterministic for a fixed seed, configuration, search space and observation order, so picks stay a pure function of seed and committed results.
+- **What it replaces.** Under P, `parzen` makes every steered within-idea proposal. These stay unchanged: the introductory tests, the exploration floor, the elites (kept for near-copy checks) and the repeat filter.
+- **Repeats.** A proposal that is an exact repeat is rejected, and the next proposal is taken. After eight rejected proposals, the unused-setting rule above applies.
+- **Rule switches.**
+  - A warm switch activates that rule's maintained study, built from its own 32 elites plus the ring in serial order.
+  - A cold switch, whether summary-computable (custom rules included) or replay-based, works through 6.4 item 4 or item 6, with zero summary re-runs:
+    1. For each idea, scan its rows from its first test to its last test N, in serial order, under the new rule. This updates the new rule's 32 elites and the 224-test ring as the scan goes.
+    2. Take the last rebuild boundary B, which is N rounded down to a multiple of 256. Build the study from the elites and ring as they stood at B, using an empty study if B is 0. The study is seeded by (life seed, idea, B ÷ 256). Then tell it tests B+1 to N in serial order, before the commit.
+  - Before activation, the next picks are verified against an independent replay.
+
+**Why this tests near good results (provisional card).**
+- The old search sent 0.36% of a good idea's later tests to close neighbours.
+- Those neighbours were good 28.9% of the time, against 2.34% elsewhere.
+- Here **about 45% of all tests** (90% steered × 50%) are neighbour moves around elites.
+- **Primary measure:** the final share of planted answers found, at 10⁷ tests.
+- **Each configuration against R:**
+  - one-sided Wilcoxon signed-rank test, paired by landscape seed (n = 30);
+  - Holm correction across all 16 comparisons with R, at a family-wise level of 0.01.
+- **Floors:** for each idea rule and searcher, 10% is compared against 0% with allocator and searcher held fixed. The test is a two-sided Wilcoxon signed-rank test, paired by seed, at level 0.05.
+- **Between configurations:** two-sided Wilcoxon signed-rank test, paired by seed, at level 0.05.
+- **Where it runs:** in the owner-side exam tools, never in the running system.
+
+**Pass line.** A configuration passes only if it is complete and meets all nine:
+1. Median final planted share at least 1.5 × R's median, with a Holm-corrected p below 0.01.
+2. Best-score fraction above R's on at least 24 of 30 seeds.
+3. Median share of the 10 late planted answers found at least R's median, so no exploration is lost.
+4. On at least 27 of 30 seeds, at least one new planted answer is found in every 500-round block, until 90% of the planted answers then present are found.
+5. Exact repeats 0. Near-copy share of good results no higher than R's, and under 5%.
+6. Cost per pick at 10⁷ at most 1.2 × its value at 10⁴, for both the median and the 99th percentile. Median under 0.1 ms.
+7. Memory at 10⁷ at most 1.10 × memory at 10⁶.
+8. Restart to first pick under 10 s at 11,000 ideas. Picks after a kill equal the unkilled twin's.
+9. Byte-identical picks on all reruns.
+
+**Decision rule** (fixed now; applied in this order):
+1. **Qualify.**
+   - Only complete configurations passing all nine lines qualify.
+   - If none qualify, stop: nothing is frozen, and Phase 1 stops at step 1.5a.
+   - The owner gets the tables and a yes/no decision. No real-seed run starts on an unproven chooser.
+2. **Leader.**
+   - Choose the highest-median passer as leader, breaking median ties by the precommitted order (step 3).
+   - Retain the leader and any passer within 5% of it or indistinguishable from it by the specified paired test.
+3. **Cost.**
+   - Freeze the retained configuration with the lowest median deep p99 cost per pick (at 10⁷ tests) across cost seeds 1–3.
+   - Break exact cost ties by T, U, G, C, then card before `parzen`, then 10% before 0%.
+4. **No untested combination.** Every configuration runs on all 30 learning seeds and all three cost seeds. Every freeze is therefore of a configuration that met all nine lines there, and no confirmation seeds are needed.
+5. **Freeze.**
+   - The frozen chooser's code hash and settings go into the life config in step 1.5b.
+   - From then on rule 8 applies: any change must give the same picks.
+
+## Chapter 4. Flat work
+
+Every activity in a round, with its cost:
+
+| Activity | Cost per round | Depends on history? |
+|---|---|---|
+| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
+| Repeat check | 1,000 filter lookups ≈ 0.1 ms. Each positive is confirmed in the open runs or in one index partition of at most 1 MB | No: the filter is fixed, and partitions are split at 1 MB |
+| Run 1,000 backtests | Chapter 0 | No: only the practice window, which is fixed |
+| Update the chooser | 1,000 × O(1) updates of the idea's state | No |
+| Write results | 4 compressed blocks, about 1 MB, with one fsync per epoch | No: append only |
+| Fold index keys | At each checkpoint, the new keys (at most 10,000) are folded into their partitions. Only touched partitions, each at most 1 MB, are rewritten. Each partition generation is sealed at the checkpoint, and keys arriving later go to the bounded local deltas (5.2). Measured in step 1.2 | No: bounded by keys per fold and partition size |
+| Checkpoint | Dirty pages only, every 10 rounds. 10,000 tests touch at most 10,000 ideas: 90 MB chooser + 180 MB warm-rule states + about 9,300 filter pages × 4 KB ≈ 37 MB, so at most ≈ 307 MB (≈ 60 MB at 847 ideas). This takes ≈ 0.3 s at 1 GB/s | No |
+| Metrics for the picture | One fixed-size sketch per round (~2 KB) | No |
+
+**What never happens in a normal round:**
+- re-reading past rows;
+- replaying history;
+- rebuilding indexes;
+- scanning "all results";
+- a full re-check after an interrupted round. There is no "round" state to re-check, because work is committed in 250-test epochs.
+
+**The only history scans are explicit, counted jobs:**
+  - chooser memory about 0.39 GB at 11,000 ideas (290 MB filter plus about 9 KB per idea), flat within 1%.
+- **`parzen` configurations:**
+  - no source states `parzen`'s pick cost, so the predicted band is wide: 20–500 µs, flat in windowed mode;
+  - memory about 15 KB more per idea, plus `parzen`'s bounded estimator state for the active rule and the 3 warm rules.
+- **Learning:**
+  - T, U and G configurations pass. C configurations fail line 1, because uniform idea choice spreads tests over 10,000 ideas.
+  - The evidence does not let us predict the order of T and U, of the card and `parzen`, or of the two floors.
+- **Run time:**
+  - the 8 card configurations and R take about 1 hour of the 12-core server (270 runs × 10⁷ × about 15 µs ÷ 12);
+  - the 8 `parzen` configurations, at 500 µs a pick, take about 28 hours (240 runs × 5,000 s ÷ 12);
+  - the 48 cost runs take about 3 hours at most. The 24 `parzen` cost runs dominate (24 × 5,000 s ÷ 12).
+
+### 7.7 What is off-the-shelf and what is ours
+
+| Piece | Source | Why |
+|---|---|---|
+| Idea layer (T, U, G, C) | Ours, about 50–150 lines each | The only checked bandit crate, `trashpanda` v0.1.0, has Thompson sampling. But it has one version, about 2.1K SLoC and no benchmarks, and it does not show seeded determinism. Our per-epoch, counter-seeded draws need neither. |
+| Fixed card (neighbour moves, density histograms, random) | Ours | Nevergrad's discrete (1+1) is the published reference, but it is Python. The checked Rust archive crates (`elites` v0.1.0 with 374 SLoC; `symbios-genetics` v0.2.3) are early-stage and hold none of our sketches or inert maps. Rank weighting of elites is our card heuristic. The five-domain CMA-MAE comparison did not isolate parent weighting. |
+| `parzen` performance preset (challenger) | Off-the-shelf `parzen` crate, release pinned at step 1.5a. The window wrapper is ours | Its README documents a bounded estimator, conditional settings and determinism. Its raw log grows, hence the window. Its maturity is README-level, with no published learning results. |
+| Optuna and history-refitting surrogates | Not used | See the evidence list below this table. |
+| Repeat filter and exact index | Ours (unchanged) | Framework trial stores re-read or hold all history. |
+| Unused-setting rule (free-count radix index) | Ours | It must bound the search for a free setting by key width and a fixed cache (7.1). |
+| Near-copy rule | Ours (unchanged) | No checked source supports a method to borrow. |
+| Matched random baseline R | Ours | It must share our filter and epoch budget. |
+| Wilcoxon and Holm | Off-the-shelf statistics package, in the owner-side exam tools | Never in the running system. |
+
+**Evidence for the Optuna and surrogate exclusions.**
+
+ succeeded in 117ms:
+research\check-optimisers.md:24:| 20 | HEBO paper: evolutionary solvers naturally handle categorical/integer variables | arXiv 2012.03826 | NOT SUPPORTED | A | Fetched text is the abstract only. That sentence is not there. |
+research\check-optimisers.md:34:| 30 | HEBO is GP-based, so it grows with history | none | PARTLY | C | GP O(n³) is in the alphaXiv summary. No HEBO-specific scaling is measured. |
+research\check-optimisers.md:35:| 31 | HEBO won the NeurIPS 2020 BBO competition | arXiv 2012.03826v1 | SUPPORTED | A | "HEBO… won the NeurIPS 2020 black-box optimisation competition." |
+research\check-optimisers.md:37:| 33 | HEBO is "strongest evidence in this report" | HEBO arXiv v6 | SUPPORTED | A | "significantly outperforms… on 108… tasks comprising the Bayesmark benchmark." The report gives no number. |
+research\check-optimisers.md:47:| 43 | BOHB's model is TPE-like and grows with history | arXiv 2003.05689 | NOT SUPPORTED | A | The cited page is an HPO review abstract with no BOHB content. SMAC3 JMLR does say "BOHB's TPE models". |
+research\check-optimisers.md:59:  - The BOHB/TPE claim cites an HPO review abstract.
+research\check-optimisers.md:60:  - The "evolutionary solvers handle categoricals" quote is not in the HEBO abstract that was fetched.
+research\check-optimisers.md:65:- **"Strongest evidence" for HEBO lacks any number.** The Bayesmark result (108 tasks) is the only quantified claim. The "small budgets" caveat is unsourced.
+research\check-optimisers.md:76:| HEBO: first place at NeurIPS 2020 BBO; "significantly outperforms" on 108 Bayesmark tasks | arXiv 2012.03826 (A) |
+research\check-optimisers.md:81:| SMAC3 multi-fidelity: best in the middle of the run, beats Dragonfly throughout and BOHB later (HPOBench, figure only, no numbers) | SMAC3 JMLR (B) |
+research\check-quality-diversity.md:5:| 1 | MAP-Elites: one elite per cell, random occupied cell, mutate, replace if better | Mouret & Clune (arXiv 1504.04909) | PARTLY | A | The abstract has no procedure. CMA-MAE paper confirms "selecting occupied cells uniformly at random". |
+research\check-quality-diversity.md:20:| 16 | CMA-ME more than doubles MAP-Elites' QD-score, plus Hearthstone gains | Fontaine et al. | PARTLY | A | The abstract says so, but CMA-MAE Table 1 has CMA-ME below MAP-Elites on 2 of 5 domains. |
+research\check-quality-diversity.md:21:| 17 | CMA-MAE fixes three CMA-ME limitations | CMA-MAE paper | SUPPORTED | A | "abandoning the objective… flat objectives… low-resolution archives". |
+research\check-quality-diversity.md:22:| 18 | Plain MAP-Elites gets worse as archive resolution rises | CMA-MAE paper | NOT SUPPORTED | A | The fetched text says only that resolution affects all QD algorithms. CMA-ME struggles at low resolution. |
+research\check-quality-diversity.md:42:| 38 | Most QD methods pick parents at random and do not model promising settings | CMA-MAE paper | PARTLY | A | MAP-Elites picks uniformly, but CMA-ME/MAE adapt a search distribution. "Most" is overgeneralised. |
+research\check-quality-diversity.md:53:- **CMA-ME "more than doubles" is overstated.** The CMA-MAE Table 1 shows CMA-ME below MAP-Elites on LP sphere (36.50 vs 41.64) and LP plateau (34.54 vs 47.07).
+research\check-quality-diversity.md:62:- **CMA-MAE paper, Table 1** (mean QD-score / coverage after 10,000 iterations):
+research\check-quality-diversity.md:64:  | Domain | MAP-Elites | CMA-ME | CMA-MAE |
+research\check-quality-diversity.md:73:- **CMA-MAE paper, DQD table:** CMA-MAEGA reaches 79.27 vs 75.21 for CMA-MEGA on arm repertoire. Both reach 100% coverage on the linear-projection domains.
+research\check-quality-diversity.md:74:- **CMA-MAE paper:** CMA-ME and CMA-MAE were excluded from the 9216-dimensional StyleGAN2 domain because the covariance matrix was too large.
+research\check-bandits.md:35:| 29 | BOHB pairs Hyperband with Bayesian optimisation using a density model | arXiv 1807.01774 | PARTLY | A | Abstract confirms the BO plus bandit combination; "density model" is not in the abstract. |
+research\check-bandits.md:36:| 30 | BOHB is strong on neural-net benchmarks | BOHB | SUPPORTED | A | "consistently outperforms both Bayesian optimization and Hyperband" |
+research\check-bandits.md:37:| 31 | BOHB per-pick cost grows with history, like TPE | none ("my inference") | NO SOURCE | D | Plausible, not sourced. |
+research\check-bandits.md:91:- **BOHB (arXiv 1807.01774):** reported to consistently outperform Bayesian optimisation and Hyperband across toy functions, SVMs, feed-forward and Bayesian neural nets, deep RL and CNNs. No numbers in the abstract.
+
+ succeeded in 176ms:
+291:| Choose 1,000 settings | 4 epochs × (draw 10,000 idea weights ≈ 1 ms + 250 proposals × ~10 µs) ≈ 15 ms, for the provisional chooser. Free-rank draws after eight rejected proposals are bounded by key width (7.1). Every configuration's elapsed chooser time per issued pick is measured at 10⁴, 10⁶ and 10⁷ tests in step 1.5a, including index updates and cold I/O waits, and nearly exhausted grids. Growth over 20% disqualifies it (7.6) | No: per-idea state is fixed-size |
+577:  - The chooser is frozen in step 1.5b, before any real benchmark seed runs.
+581:- Work is issued in nominal epochs of 250 slots. Each idea is capped at 12 picks per nominal 250-slot epoch (Level 1). When the cap prevents filling an epoch, the epoch issues fewer picks, and the round carries across additional epochs until 1,000 picks are issued or all grids are exhausted.
+812:   - The frozen chooser's code hash and settings go into the life config in step 1.5b.
+814:   - If the winner is not the provisional configuration (T, card, 10%), its Chapter 11 learning predictions are restated in step 1.5b with the same arithmetic, before any real seed.
+1059:| Learning benchmark | 4/5 seeds: best ≥ 1.80 and ≥ 2 ideas ≥ 1.5; beat random on every seed / the same within 50k tests | **Must: 4–5 of 5 seeds; unique good results per test ≥ 3× matched random. Stretch: about 3 of 5 seeds at 50,000 tests, not promised** | For the provisional chooser (discounted Thompson sampling plus the card, 10% floor): 45% of tests are neighbour tests, at the observed 12× hit rate against non-neighbour tests. The chooser actually run is the head-to-head winner (7.6). If it is not the provisional one, this prediction is restated with the same arithmetic in step 1.5b, before any real seed. The stretch is read at the 50,000-test mark of the same runs. The better old chooser needed about 101,000 tests to reach 1.795–1.891. It is judged after the landscape gate |
+1061:| Keeps finding | Every 500-round block until 90% found / 95% | **Until ≥ 95%** | The 10% floor gives 50,000 random tests a block. Over 847 ideas that is about 59 tests per idea a block; over 10,000 ideas, about 5. New ideas get up to 50 introductory tests, never more than the legal grid size. Report peak discoveries separately. On input 4's fixed landscape, count each planted idea once, at its first qualifying discovery. Every 500-round block starting below 90% coverage must yield a new planted idea. Also report the 95% stretch |
+1097:| Learning misses 1.80 on 2 seeds (the better old chooser hit 1.795 on one seed) | Benchmark fails | Chosen by 7.6 and frozen at step 1.5b after input 4's landscape, before any real seed |
+1127:| 1.5b | Freeze the winner into the life config. Restate its learning predictions if it is not the provisional configuration. Input 4's fixed landscape | **Keeps finding:** peak discoveries reported separately. On input 4's fixed landscape, each planted idea is counted once, at its first qualifying discovery. Every 500-round block starting below 90% coverage must yield a new planted idea. The 95% stretch is also reported. Plus same-picks determinism, including a broken-version test | Learning (stall part), Speed change |
+1128:| 1.6 | Five real 847-idea exam seeds plus matched random for the frozen 1.5b chooser, under a dated comparison rule | **Learning benchmark** | Learning, Fair comparisons |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d=Get-Content -Encoding utf8 DESIGN.md
+$d[510..541]
+$d[660..678]
+$d[724..754]
+$d[125..138]' in C:\Users\User\Projects\Sovran
+ succeeded in 60ms:
+   - Picks up to the frozen serial used the old rule. The first epoch issued after the commit uses the new one.
+   - A kill mid-switch replays the same way.
+2. **Every original row keeps a trade-overlap signature.**
+   - This is the 64-byte b-bit MinHash in its header (6.2).
+   - Its bytes are charged to the storage budget (0.5, 5.4).
+   - Near-copy filtering can therefore be rebuilt for any rule with zero re-runs.
+3. **A warm rule switches by activating a complete warm state.**
+   - Every offered rule (6 at life start) is scored into its own score column as each row is written, at about 1 µs each.
+   - The active rule and 3 warm rules each keep their own complete rule-dependent per-idea chooser state: elites with their sketches, good-counts, score histograms, the density model's good histograms, inert maps and best scores. The rule-independent parts (test counts, all-results histograms) are shared.
+   - Activation is a pointer change (under 1 s), committed together with the ranking from the score columns. Then the first new epoch is issued.
+4. **A summary-computable rule that is not warm switches by one rebuild.**
+   - Rebuild the new ranking and all rule-dependent chooser state in serial order through the frozen serial. Each idea's rows are taken in serial order, with ideas spread over 11 cores.
+   - The rebuild scores every row and replays its updates to elites (with sketches), good-counts, score and density histograms, inert maps and top lists, exactly as the chooser would have made them.
+   - The read is 41.1 GB at 50 M rows: about 27 s on NVMe, about 77 s on SATA SSD.
+   - The rebuild work takes about 5 s of CPU over 11 cores and overlaps the read. It uses 160 MB of memory.
+   - If rows have moved off the machine, they are streamed back through the 2 GB staging budget (5.5), and that time is added.
+   - Commit the ranking and the chooser state together, then issue the first new epoch.
+   - No epoch is issued between the freeze and the commit. The round containing a cold switch therefore takes about 42 s on NVMe and about 92 s on SATA.
+   - **Zero backtests run.**
+5. **Verification.** Rankings and next picks are verified against independent scoring of the same history (Chapter 14).
+6. **A rule needing observations that were not kept:**
+   - For every original test, use its retained observations if sufficient. The rule's observer runs in all future tests, so their observations are retained.
+   - Otherwise replay the original with its original prices, settings and build.
+   - Attach the new score to the original serial, in the rule's score column. Originals are never changed.
+   - Count each replay separately from chooser repeats. Chooser repeats are zero by construction.
+   - Once every original has a score: through the frozen serial, rebuild all rule-dependent chooser state from the new scores and stored sketches in serial order. Commit ranking and state together before issuing picks.
+   - A subset study leaves the active rule unchanged.
+   - At 50 M results, replaying every original takes about as long as the original search: about 9 days at the predicted 5.7 M a day with all workers.
+7. **Nothing is lost.** The filter, the index, every row and every count stay. Only the per-rule views change.
+
+### 6.5 Switches and the luck line
+
+  - The check goes first to the resident filter. On a positive, it goes to the open runs or the key's index partition (5.2).
+  - The filter has no false negatives, and every positive is confirmed exactly. **Exact repeats are therefore zero**, and no untested setting is skipped.
+- **Near-copy, defined before the run:**
+  - A good result is a near-copy if one of the idea's 32 kept elites has estimated trade overlap ≥ 0.90 and a score within 0.05. The overlap comes from the elite's in-RAM 64-byte b-bit MinHash sketch, with zero disk reads.
+  - Overlap is the Jaccard index, estimated from 64-byte b-bit MinHash sketches (64 × 8-bit buckets) over entry bar time and direction.
+  - Every row keeps its sketch (6.2), so this works the same after any summary-computable rule switch.
+- **Handling copies:**
+  - A near-copy never becomes a new elite and does not count as a unique good result.
+  - If its trade hash exactly equals an elite's, the moved settings are marked "inert here" in the idea's 64-entry inert map. Later neighbour moves step over them.
+
+### 7.3 New parts join with no restart
+
+When a worker build adds a part, the catalogue generator makes new ideas:
+- a new entry gets each pair × each timeframe × the standard exit and filter templates;
+- a new exit or filter is added to the templates of existing entries.
+
+The new ideas are appended to the preallocated idea slots as a journal event. They take part in the next epoch's draw. Within minutes they get their introductory tests: up to 50, never more than the legal grid size.
+
+### 7.4 Later-year looks kept away from the chooser
+**The landscape (made up; ours).**
+- **Ideas.** 10,000 ideas at the start. Each has 2–10 grid settings of 5–50 steps, and 30% of ideas have one conditional setting.
+- **Scores.**
+  - A score is a smooth seeded surface plus fixed noise taken from a hash of (landscape seed, idea, settings). The same settings always give the same score.
+  - The scale is calibrated to section 5. About 2% of background tests are good (≥ 1.3). The ±1-step neighbours of a good result are good about 29% of the time.
+- **Planted answers.**
+  - 100 planted good answers sit in 50 ideas, scoring 1.8–2.3.
+  - A planted answer counts as **found** when a test in its ±1-step box scores within 0.05 of its peak.
+- **Synthetic trades.** Each setting has a synthetic trade set made by a hash. Settings in the same ±1-step box share at least 95% of their trades. The near-copy rule of 7.2 therefore runs unchanged.
+- **Decoys.** 20 decoy ideas hold copies of planted answers with at least 95% trade overlap, scoring 0.05–0.10 below them.
+- **Late arrivals.** At round 5,000, 1,000 new ideas join, which stands for new parts. 10 of them hold one planted answer each, for 110 in all.
+- **Length.** 10,000 rounds of 1,000 tests, so 10⁷ tests a run.
+
+**Seeds.**
+- **Learning runs:** landscape seeds 1–30. Every configuration and R run once on each landscape, with the same chooser seed for that landscape, so results are paired.
+  - They use the same chooser and filter code as the search, with the exact index held in memory.
+  - At most 12 runs go at once, within the server's RAM.
+- **Cost runs:** landscapes 1–3, every configuration.
+  - They run on the 12-core search server, using the real search core: filter, exact index, free-count index, epoch pipeline, snapshots and checkpoints.
+  - The landscape stands in for the backtest worker.
+  - They include ideas whose grids are nearly exhausted.
+- **Separate seeds.** The landscape seed is always separate from the chooser seed.
+
+**Configurations.** Each configuration is one idea rule × one within-idea searcher × one floor:
+
+| Factor | Levels |
+|---|---|
+| Idea rule | T: discounted Thompson sampling (provisional); U: TS-UCB; G: greedy; C: uniform |
+| Within-idea searcher | Card (provisional); P: windowed `parzen` |
+| Exploration floor | 10% (provisional); 0% |
+
+- **Near-copies avoided.** Copies are judged on behaviour (trade overlap), not on settings.
+- **Deterministic picks.** Picks are a pure function of the seed and the committed results. A kill therefore cannot cause a "restart dip", and a speed change can be checked pick for pick.
+- **Fixed exploration floor.** 10% of tests are uniform random, unless the head-to-head freezes a 0%-floor configuration. This keeps the search finding new ideas and gives a built-in random baseline.
+
+### 0.7 How the four pull against each other, and the settings that balance them
+
+| Lever | Helps | Costs | Setting |
+|---|---|---|---|
+| Summary resolution (monthly sums, Chapter 6) | Scoring switches without re-runs | ~0.82 KB a test of disk (64-byte trade sketch included) | Monthly, fixed before Phase 1 freezes |
+| Filter capacity | Zero repeats at any depth | 290 MB fixed memory, never enlarged | 160 M tests (above the 150 M stretch). Past it, every positive is confirmed in the exact index |
+| Elites kept per idea (K) | Neighbour search near the best results | 1.6 KB per idea, plus 2 KB of elite trade sketches | K = 32 |
+| Pick lag (picks for one epoch use results up to two epochs back) | No idle workers, deterministic picks | Learning sees results 500 tests late (0.5% of a 101k benchmark) | Lag = 2 epochs of 250 |
+| Warm rules | Instant switch between registered rules | 60 MB per rule at 10k ideas | 3 warm rules plus the active one |
+| Checkpoint interval | Fast restart | Up to ≈ 307 MB of dirty pages every 10 rounds at full scale (≈ 0.03 s a round) | Every 10 rounds |
+
+apply patch
+patch: completed
+C:\Users\User\Projects\Sovran\review\ASTRA-research-c2.md
+diff --git a/review/ASTRA-research-c2.md b/review/ASTRA-research-c2.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7de1a695e43726ff8ede86aed05c7653b86ee35
+--- /dev/null
++++ b/review/ASTRA-research-c2.md
+@@ -0,0 +1,14 @@
++Verdict: NOT HAPPY
++
++1. Winner rule — Yes. §7.6 resolves tied learning leaders and uses the precommitted order only for exact cost ties among retained configurations.
++2. Stall target — Yes. Step 1.5b counts each planted idea at its first qualifying discovery.
++3. Unused settings — Yes. §7.6 measures elapsed chooser time per issued pick, including index updates and cold I/O waits. §0.6 cites the correct pass lines.
++4. Evidence claims — Yes. §7.7 qualifies the exclusions and identifies rank weighting as a heuristic.
++5. Rule switches — Yes. §7.1 uses the cold rule’s elites and ring at the last rebuild boundary, then replays the tail before verification.
++6. Allocation — Yes. §7.1 caps each idea at 12 picks per nominal epoch and carries the round forward. §7.5 also fixes the zero-floor panel.
++
++The shorter epochs still conflict with fixed counts elsewhere. One eligible idea with 1,000 free settings needs 84 epochs. Use this text:
++
++- §0.7, pick lag: “Two intervening epochs contain at most 500 issued picks.”
++- Chapter 4, chooser and writes: “The 15 ms estimate assumes four full epochs. Charge one idea-weight draw per idea per issued epoch. Write one compressed block and perform one epoch fsync per issued epoch.” Replace “250-test epochs” with “epochs of up to 250 tests.”
++- §7.1, exploration floor: “At 10%, reserve every tenth issued pick for uniform exploration among eligible ideas with capacity. Carry the count across epoch boundaries.”
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$review = Get-Content -LiteralPath review/ASTRA-research-c2.md -Raw -Encoding utf8
+($review | Measure-Object -Word).Words
+$review.Split([Environment]::NewLine.ToCharArray())[0]
+git status --short -- review/ASTRA-research-c2.md' in C:\Users\User\Projects\Sovran
+ succeeded in 195ms:
+238
+Verdict: NOT HAPPY
+?? review/ASTRA-research-c2.md
+
+codex
+[review/ASTRA-research-c2.md](review/ASTRA-research-c2.md)
+tokens used
+29,633
+[review/ASTRA-research-c2.md](review/ASTRA-research-c2.md)

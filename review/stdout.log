@@ -73,3 +73,5 @@ warning: in the working copy of 'review/NEON-c2.md', LF will be replaced by CRLF
 warning: in the working copy of 'review/NEON-f1.md', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'review/NEON-f2.md', LF will be replaced by CRLF the next time Git touches it
 warning: in the working copy of 'review/NEON-r1.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'review/stdout.log', LF will be replaced by CRLF the next time Git touches it
+2026-11-28 19:35:05 === run done. Spend $14.52. FINAL.md written.
