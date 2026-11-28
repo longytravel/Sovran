@@ -1,6 +1,7 @@
-# Tracker
+# Tracker (the now page: max 40 lines)
 
-The only list of work. Update before ending any session.
+Only what is true now. The ranked list of later work is BACKLOG.md.
+Older finished work lives in git history.
 
 ## The four numbers (last measured: where and when)
 | Number | Must (BRIEF §6) | Now | Measured how |
@@ -10,22 +11,13 @@ The only list of work. Update before ending any session.
 | Disk a round | see BRIEF §6 | not built | - |
 | Learning | see BRIEF §6 | not built | - |
 
-## Doing now
+## Doing now (max 5 rows)
 | Job | Number it moves | Who | Status |
 |---|---|---|---|
 | Write the design and specification (BRIEF §8) | all four | - | not started |
 
-## Next, once the first code runs
-| Job | Why |
-|---|---|
-| FIRST BUILD: one command that times a whole round and a restart against the frozen baseline, checks same picks, and prints pass/fail. Every later merge must pass it | Fixes were merged that made the whole round slower |
-| A `/status` skill: the 5-bullet plain-English status in one command | Status is the owner's most common request |
-| A hook that blocks deleting anything a running process uses | Clean-ups took live runs down before |
-| A scheduled health check that writes one alert line when a run stalls | Runs sat stopped for hours unnoticed before |
-
-## Done
+## Last done (max 3 rows)
 | Job | When |
 |---|---|
-| Rule hooks: session-start tracker check, per-message reminder, end-of-round clean-up and tracker check (`.claude/hooks/`) | 2026-11-28 |
-
-## Parked (one line each)
+| Split into TRACKER (now) and BACKLOG (later), 40-line cap enforced | 2026-11-28 |
+| Rule hooks: start check, per-message reminder, end-of-round clean-up check | 2026-11-28 |

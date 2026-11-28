@@ -6,7 +6,7 @@ Start with `START.md`, then `BRIEF.md`.
 - The goal is the mission in BRIEF.md: speed, learning, memory, storage,
   and one system shared by the backtester, search and robot.
 - Before starting a job, name which number it moves. No number, no job.
-- Rare edge cases get one line in TRACKER.md under "Parked", unless they
+- Rare edge cases get one line in BACKLOG.md under "Parked", unless they
   break the goal or a test. No review rounds on parked items.
 
 ## Talking to the owner
@@ -17,10 +17,14 @@ Start with `START.md`, then `BRIEF.md`.
 - No time estimates unless they come from the plan's own sizing.
 - No internal code names or builder jargon in anything the owner reads.
 
-## One tracker
-- TRACKER.md is the only list of work. Every job started gets a row and
-  keeps it until it is done or parked. Nothing lives only in a chat.
-- Update it before ending any session, and before any context clear.
+## Tracker and backlog
+- TRACKER.md is the now page, max 40 lines: the four numbers, "Doing now"
+  (max 5 rows) and "Last done" (max 3 rows; older ones are dropped, git
+  history keeps them).
+- BACKLOG.md holds all later work, ranked, plus "Parked". A job moves to
+  "Doing now" when it starts and leaves when it is done or parked.
+- Every job lives in one of the two files. Nothing lives only in a chat.
+- Update TRACKER.md before ending any session, and before any context clear.
 - When the owner says "Go" or "carry on", do the top row of "Doing now".
 
 ## Proof before claims
@@ -41,7 +45,7 @@ Start with `START.md`, then `BRIEF.md`.
   (each job, build, merge or session): update TRACKER.md, stop
   every helper agent and background job it started, and delete its scratch
   files, worktrees and build folders. Keep only what is committed or listed
-  in TRACKER.md as needed. Check nothing running uses a file before deleting.
+  in TRACKER.md or BACKLOG.md as needed. Check nothing running uses a file before deleting.
 - Never restart a live run on new code without a short smoke test first.
 - Heavy helper jobs run at low priority, one at a time, so they never slow
   the robot.

@@ -14,6 +14,19 @@ process.stdin.on('end', () => {
     const git = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8' });
     const problems = [];
 
+    const fs = require('fs');
+    const tracker = fs.readFileSync(require('path').join(dir, 'TRACKER.md'), 'utf8');
+    const lines = tracker.replace(/\s+$/, '').split('\n').length;
+    if (lines > 40) {
+      problems.push('TRACKER.md is ' + lines + ' lines (max 40). Move later work to BACKLOG.md and drop old "Last done" rows.');
+    }
+    const rows = (name) => {
+      const m = tracker.match(new RegExp('^## ' + name + '[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))', 'm'));
+      return m ? m[1].split('\n').filter((l) => l.startsWith('|')).length - 2 : 0;
+    };
+    if (rows('Doing now') > 5) problems.push('"Doing now" has ' + rows('Doing now') + ' rows (max 5). Move the rest to BACKLOG.md.');
+    if (rows('Last done') > 3) problems.push('"Last done" has ' + rows('Last done') + ' rows (max 3). Drop the oldest.');
+
     const changed = git('status', '--porcelain').split('\n').filter(Boolean);
     if (changed.length && !changed.some((l) => l.trim().endsWith('TRACKER.md'))) {
       problems.push('Files changed (' + changed.length + ') but TRACKER.md was not updated: ' +
